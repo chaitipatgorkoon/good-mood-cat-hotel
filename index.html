@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Good Mood Cat Hotel - ระบบจัดการโรงแรมแมว</title>
+  <title>โรงแรมแมว Good Mood (Good Mood Cat Hotel)</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Good Mood Cat">
@@ -33,6 +33,13 @@
           colors: {
             bgcream: '#FAF7F2',
             borderwarm: '#EAE3D9',
+            warmbrown: {
+              50: '#F7F2EE',
+              100: '#EDE2D9',
+              500: '#8B654E',
+              600: '#765440',
+              700: '#5E4232',
+            },
             terra: {
               50: '#FCF4F1',
               100: '#F7E4DC',
@@ -83,7 +90,6 @@
     .pt-safe {
       padding-top: env(safe-area-inset-top);
     }
-    /* Custom scrollbar */
     .matrix-scroll::-webkit-scrollbar {
       height: 8px;
       width: 8px;
@@ -143,19 +149,19 @@
   <!-- ==================== SIDEBAR (iPad Landscape / Desktop) ==================== -->
   <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-white border-r border-borderwarm z-30">
     <div class="p-5 border-b border-borderwarm flex items-center gap-3">
-      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-terra-500 to-terra-700 text-white flex items-center justify-center shadow-md shrink-0">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-terra-500 to-warmbrown-600 text-white flex items-center justify-center shadow-md shrink-0">
         <i data-lucide="cat" class="w-6 h-6"></i>
       </div>
       <div class="min-w-0">
-        <h1 class="sidebar-hotel-name font-display font-bold text-base text-stone-800 leading-tight truncate">Good Mood Cat Hotel</h1>
-        <p class="text-[11px] text-stone-400 mt-0.5">Modern Cat PMS</p>
+        <h1 class="sidebar-hotel-name font-display font-bold text-sm text-stone-800 leading-tight truncate">Good Mood Cat Hotel</h1>
+        <p class="text-[11px] text-warmbrown-500 font-medium mt-0.5">@goodmoodcat</p>
       </div>
     </div>
 
     <nav class="flex-1 p-3.5 space-y-1.5">
       <button onclick="switchTab('rooms')" data-tab="rooms" class="nav-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-display text-sm font-semibold transition bg-terra-50 text-terra-600">
         <i data-lucide="layout-grid" class="w-5 h-5"></i>
-        <span>ผังห้องพัก</span>
+        <span>ผังห้องพัก (12 ห้อง)</span>
       </button>
       <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-side-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl font-display text-sm font-medium transition text-stone-600 hover:bg-bgcream">
         <i data-lucide="calendar-days" class="w-5 h-5"></i>
@@ -200,11 +206,11 @@
     <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-borderwarm pt-safe">
       <div class="px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-terra-500 to-terra-700 text-white flex items-center justify-center shadow-sm shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-terra-500 to-warmbrown-600 text-white flex items-center justify-center shadow-sm shrink-0">
             <i data-lucide="cat" class="w-5 h-5"></i>
           </div>
           <div class="min-w-0">
-            <h1 class="mobile-hotel-name font-display font-bold text-base text-stone-800 truncate">Good Mood Cat Hotel</h1>
+            <h1 class="mobile-hotel-name font-display font-bold text-sm text-stone-800 truncate">Good Mood Cat Hotel</h1>
             <div class="flex items-center gap-2 mt-0.5">
               <span class="net-badge inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">
                 <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span> Online
@@ -226,7 +232,7 @@
     <header class="hidden lg:flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur border-b border-borderwarm sticky top-0 z-20">
       <div>
         <h2 id="desktopPageTitle" class="font-display font-bold text-xl text-stone-800">ผังห้องพัก (Room Dashboard)</h2>
-        <p id="desktopPageSubtitle" class="text-xs text-stone-500 mt-0.5">ภาพรวมสถานะห้องพักทั้งหมดและอัตราการเข้าพักแบบเรียลไทม์</p>
+        <p id="desktopPageSubtitle" class="text-xs text-stone-500 mt-0.5">ภาพรวมห้องพักทั้งหมด 12 ห้อง (COZY / PLUS / VIP) รองรับรายวันและ Day Care</p>
       </div>
       <div class="flex items-center gap-3">
         <span id="currentDateLabel" class="text-xs font-medium text-stone-600 bg-bgcream px-3 py-1.5 rounded-lg border border-borderwarm"></span>
@@ -241,15 +247,28 @@
 
       <!-- ==================== TAB 1: ผังห้องพัก (MODERN PMS DASHBOARD) ==================== -->
       <section id="tab-rooms" class="space-y-5">
+        <!-- Free Amenities Banner -->
+        <div class="bg-warmbrown-50 border border-warmbrown-100 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-warmbrown-700">
+          <div class="flex items-center gap-2 font-display font-semibold">
+            <i data-lucide="sparkles" class="w-4 h-4 text-terra-500"></i>
+            <span>ฟรีทุกห้อง:</span>
+            <span class="font-sans font-medium">แอร์ • ทรายแมวตลอดการเข้าพัก • กล้อง CCTV 24 ชม. • บริการป้อนยา (กรณีน้องมียา)</span>
+          </div>
+          <div class="flex items-center gap-3 font-medium">
+            <span>LINE: <strong class="hotel-line-label">@goodmoodcat</strong></span>
+            <span>โทร: <strong class="hotel-phone-label">082-2355667</strong></span>
+          </div>
+        </div>
+
         <!-- Summary KPI Strip -->
         <div class="bg-white rounded-2xl border border-borderwarm p-4 lg:p-5 room-card space-y-4">
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div class="p-3 rounded-xl bg-bgcream border border-borderwarm/80">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-medium text-stone-500">ห้องทั้งหมด</span>
-                <i data-lucide="building-2" class="w-4 h-4 text-stone-400"></i>
+                <i data-lucide="building-2" class="w-4 h-4 text-warmbrown-500"></i>
               </div>
-              <p id="kpiTotal" class="font-display text-2xl font-bold text-stone-800 mt-1">8</p>
+              <p id="kpiTotal" class="font-display text-2xl font-bold text-stone-800 mt-1">12</p>
             </div>
             <div class="p-3 rounded-xl bg-sage-50 border border-sage-100">
               <div class="flex items-center justify-between">
@@ -279,10 +298,10 @@
               </div>
               <p id="kpiCleaning" class="font-display text-2xl font-bold text-mustard-600 mt-1">0</p>
             </div>
-            <div class="p-3 rounded-xl bg-stone-800 text-white flex flex-col justify-between">
+            <div class="p-3 rounded-xl bg-warmbrown-700 text-white flex flex-col justify-between">
               <div class="flex items-center justify-between">
-                <span class="text-xs text-stone-300">Occupancy</span>
-                <i data-lucide="trending-up" class="w-4 h-4 text-terra-400"></i>
+                <span class="text-xs text-warmbrown-100">Occupancy</span>
+                <i data-lucide="trending-up" class="w-4 h-4 text-terra-100"></i>
               </div>
               <p id="kpiOccRate" class="font-display text-2xl font-bold mt-1">0%</p>
             </div>
@@ -292,10 +311,10 @@
           <div class="space-y-1.5">
             <div class="flex items-center justify-between text-xs">
               <span class="text-stone-500 font-medium">อัตราการเข้าพักปัจจุบัน (Occupancy Rate)</span>
-              <span id="occBarText" class="font-display font-semibold text-stone-700">0 / 8 ห้อง</span>
+              <span id="occBarText" class="font-display font-semibold text-stone-700">0 / 12 ห้อง</span>
             </div>
             <div class="w-full h-2.5 bg-bgcream rounded-full overflow-hidden border border-borderwarm/60">
-              <div id="occBarFill" class="h-full bg-gradient-to-r from-terra-500 to-terra-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div id="occBarFill" class="h-full bg-gradient-to-r from-terra-500 to-warmbrown-500 rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </div>
@@ -304,11 +323,11 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="relative flex-1 max-w-md">
             <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="roomSearchInput" type="text" oninput="renderRooms()" placeholder="ค้นหาชื่อห้อง, ชื่อน้องแมว, หรือชื่อเจ้าของ..." class="w-full h-11 pl-10 pr-4 rounded-xl bg-white border border-borderwarm text-sm outline-none focus:ring-2 focus:ring-terra-500/40 focus:border-terra-500 transition shadow-sm">
+            <input id="roomSearchInput" type="text" oninput="renderRooms()" placeholder="ค้นหาชื่อห้อง (COZY/PLUS/VIP), ชื่อน้องแมว, เจ้าของ..." class="w-full h-11 pl-10 pr-4 rounded-xl bg-white border border-borderwarm text-sm outline-none focus:ring-2 focus:ring-terra-500/40 focus:border-terra-500 transition shadow-sm">
           </div>
 
           <div class="flex items-center gap-2 overflow-x-auto pb-1">
-            <button onclick="setRoomFilter('ALL')" id="rf-ALL" class="rf-btn px-3.5 py-2 rounded-xl font-display text-xs font-semibold bg-stone-800 text-white shadow-sm shrink-0 transition">ทั้งหมด</button>
+            <button onclick="setRoomFilter('ALL')" id="rf-ALL" class="rf-btn px-3.5 py-2 rounded-xl font-display text-xs font-semibold bg-warmbrown-600 text-white shadow-sm shrink-0 transition">ทั้งหมด</button>
             <button onclick="setRoomFilter('AVAILABLE')" id="rf-AVAILABLE" class="rf-btn px-3.5 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm hover:bg-sage-50 shrink-0 transition">ว่าง</button>
             <button onclick="setRoomFilter('OCCUPIED')" id="rf-OCCUPIED" class="rf-btn px-3.5 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm hover:bg-terra-50 shrink-0 transition">กำลังเข้าพัก</button>
             <button onclick="setRoomFilter('RESERVED')" id="rf-RESERVED" class="rf-btn px-3.5 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm hover:bg-slateb-50 shrink-0 transition">จองแล้ว</button>
@@ -322,13 +341,12 @@
 
       <!-- ==================== TAB 2: ปฏิทินตั้งโต๊ะไทย & MATRIX ==================== -->
       <section id="tab-calendar" class="hidden space-y-4">
-        <!-- Toolbar -->
         <div class="bg-white rounded-2xl border border-borderwarm p-3.5 lg:p-4 room-card flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2">
             <button onclick="changeCalendarMonth(-1)" class="w-10 h-10 rounded-xl bg-bgcream hover:bg-borderwarm/70 text-stone-700 flex items-center justify-center transition">
               <i data-lucide="chevron-left" class="w-5 h-5"></i>
             </button>
-            <button onclick="goCalendarToday()" class="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-white font-display text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+            <button onclick="goCalendarToday()" class="px-3.5 py-2 rounded-xl bg-warmbrown-600 hover:bg-warmbrown-700 text-white font-display text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
               <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> วันนี้
             </button>
             <button onclick="changeCalendarMonth(1)" class="w-10 h-10 rounded-xl bg-bgcream hover:bg-borderwarm/70 text-stone-700 flex items-center justify-center transition">
@@ -336,7 +354,6 @@
             </button>
           </div>
 
-          <!-- View Toggle -->
           <div class="inline-flex bg-bgcream p-1 rounded-xl border border-borderwarm">
             <button onclick="setCalendarView('desk')" id="cv-desk" class="px-3.5 py-1.5 rounded-lg font-display text-xs font-semibold bg-terra-500 text-white shadow-sm transition flex items-center gap-1.5">
               <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ปฏิทินตั้งโต๊ะไทย
@@ -347,7 +364,6 @@
           </div>
         </div>
 
-        <!-- Legend -->
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-stone-600 px-1">
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-terra-500"></span> กำลังเข้าพัก</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slateb-500"></span> จองแล้ว</span>
@@ -359,7 +375,6 @@
         <!-- VIEW A: THAI DESK CALENDAR -->
         <div id="calendarDeskView" class="pt-3">
           <div class="relative bg-white rounded-3xl border border-borderwarm shadow-lg overflow-hidden">
-            <!-- Ring Binder Top -->
             <div class="bg-gradient-to-b from-stone-200/90 to-stone-100/70 pt-3 pb-2 px-6 flex justify-around items-center border-b border-borderwarm relative">
               <div class="relative"><div class="desk-ring"></div><div class="desk-hole"></div></div>
               <div class="relative"><div class="desk-ring"></div><div class="desk-hole"></div></div>
@@ -370,8 +385,7 @@
               <div class="relative hidden sm:block"><div class="desk-ring"></div><div class="desk-hole"></div></div>
             </div>
 
-            <!-- Desk Calendar Header (Thai Month & BE + English Month & CE) -->
-            <div class="px-5 py-4 bg-gradient-to-r from-terra-500 via-terra-600 to-terra-700 text-white flex items-end justify-between flex-wrap gap-2">
+            <div class="px-5 py-4 bg-gradient-to-r from-terra-500 via-terra-600 to-warmbrown-600 text-white flex items-end justify-between flex-wrap gap-2">
               <div>
                 <p id="deskMonthEng" class="text-xs uppercase tracking-[0.2em] text-terra-100 font-display font-medium">DECEMBER 2026</p>
                 <h2 id="deskMonthThai" class="font-display font-bold text-2xl sm:text-3xl leading-tight">ธันวาคม 2569</h2>
@@ -382,7 +396,6 @@
               </div>
             </div>
 
-            <!-- Day Names Header -->
             <div class="grid grid-cols-7 border-b border-borderwarm bg-bgcream text-center">
               <div class="py-2.5 font-display font-bold text-xs sm:text-sm text-red-600">อา.</div>
               <div class="py-2.5 font-display font-bold text-xs sm:text-sm text-stone-700">จ.</div>
@@ -393,10 +406,8 @@
               <div class="py-2.5 font-display font-bold text-xs sm:text-sm text-stone-700">ส.</div>
             </div>
 
-            <!-- Days Grid -->
             <div id="deskCalendarGrid" class="grid grid-cols-7 bg-borderwarm gap-px"></div>
           </div>
-          <!-- Desk Calendar Base Stand Illusion -->
           <div class="mx-4 h-3 bg-gradient-to-b from-stone-300/80 to-stone-400/50 rounded-b-2xl shadow-inner"></div>
         </div>
 
@@ -424,7 +435,7 @@
           </div>
           <div class="bg-white rounded-2xl border border-borderwarm p-5 room-card">
             <div class="flex items-center justify-between">
-              <span class="text-xs text-stone-500 font-medium">จำนวนการเข้าพักที่เช็กเอาท์แล้ว</span>
+              <span class="text-xs text-stone-500 font-medium">จำนวนบิลที่เช็กเอาท์แล้ว</span>
               <i data-lucide="check-check" class="w-5 h-5 text-sage-500"></i>
             </div>
             <p id="revCompletedCount" class="font-display text-3xl font-bold text-stone-800 mt-2">0 บิล</p>
@@ -438,12 +449,20 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
-          <button onclick="setBookingFilter('ALL')" id="bf-ALL" class="bf-btn px-4 py-2 rounded-xl font-display text-xs font-semibold bg-stone-800 text-white shadow-sm shrink-0">ทั้งหมด</button>
-          <button onclick="setBookingFilter('RESERVED')" id="bf-RESERVED" class="bf-btn px-4 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0">จองแล้ว</button>
-          <button onclick="setBookingFilter('CHECKED_IN')" id="bf-CHECKED_IN" class="bf-btn px-4 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0">กำลังเข้าพัก</button>
-          <button onclick="setBookingFilter('COMPLETED')" id="bf-COMPLETED" class="bf-btn px-4 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0">เช็กเอาท์แล้ว</button>
-          <button onclick="setBookingFilter('CANCELLED')" id="bf-CANCELLED" class="bf-btn px-4 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0">ยกเลิก</button>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button onclick="setBookingFilter('ALL')" id="bf-ALL" class="bf-btn px-3.5 py-2 rounded-xl font-display text-xs font-semibold bg-warmbrown-600 text-white shadow-sm shrink-0">ทั้งหมด</button>
+            <button onclick="setBookingFilter('RESERVED')" id="bf-RESERVED" class="bf-btn px-3.5 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0">จองแล้ว</button>
+            <button onclick="setBookingFilter('CHECKED_IN')" id="bf-CHECKED_IN" class="bf-btn px-3.5 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0">กำลังเข้าพัก</button>
+            <button onclick="setBookingFilter('COMPLETED')" id="bf-COMPLETED" class="bf-btn px-3.5 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0">เช็กเอาท์แล้ว</button>
+            <button onclick="setBookingFilter('CANCELLED')" id="bf-CANCELLED" class="bf-btn px-3.5 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0">ยกเลิก</button>
+          </div>
+
+          <div class="inline-flex bg-white p-1 rounded-xl border border-borderwarm shrink-0 self-start">
+            <button onclick="setServiceFilter('ALL')" id="sf-ALL" class="sf-btn px-3 py-1.5 rounded-lg font-display text-xs font-semibold bg-stone-800 text-white transition">ทุกบริการ</button>
+            <button onclick="setServiceFilter('OVERNIGHT')" id="sf-OVERNIGHT" class="sf-btn px-3 py-1.5 rounded-lg font-display text-xs font-medium text-stone-600 transition">รายวัน</button>
+            <button onclick="setServiceFilter('DAYCARE')" id="sf-DAYCARE" class="sf-btn px-3 py-1.5 rounded-lg font-display text-xs font-medium text-stone-600 transition">Day Care</button>
+          </div>
         </div>
 
         <div id="bookingsList" class="space-y-3"></div>
@@ -453,15 +472,23 @@
       <section id="tab-settings" class="hidden space-y-5">
         <div class="bg-white rounded-2xl border border-borderwarm p-5 room-card space-y-4">
           <h3 class="font-display font-bold text-base text-stone-800 flex items-center gap-2 border-b border-borderwarm/70 pb-3">
-            <i data-lucide="store" class="w-5 h-5 text-terra-500"></i> ข้อมูลโรงแรม & การชำระเงิน
+            <i data-lucide="store" class="w-5 h-5 text-terra-500"></i> ข้อมูลโรงแรม & เรทบริการ
           </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">ชื่อโรงแรมแมว</label>
               <input id="setHotelName" type="text" class="w-full h-11 px-3.5 rounded-xl border border-borderwarm bg-bgcream/50 focus:bg-white focus:ring-2 focus:ring-terra-500/40 outline-none text-sm">
             </div>
             <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">ค่าเพิ่มแมวต่อตัว/คืน (ค่าเริ่มต้น)</label>
+              <label class="block text-xs font-medium text-stone-600 mb-1">LINE Official ID</label>
+              <input id="setLineId" type="text" class="w-full h-11 px-3.5 rounded-xl border border-borderwarm bg-bgcream/50 focus:bg-white focus:ring-2 focus:ring-terra-500/40 outline-none text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">เบอร์โทรศัพท์ติดต่อ</label>
+              <input id="setPhone" type="text" class="w-full h-11 px-3.5 rounded-xl border border-borderwarm bg-bgcream/50 focus:bg-white focus:ring-2 focus:ring-terra-500/40 outline-none text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">ค่าเพิ่มแมวจากตัวแรก (บาท/ตัว)</label>
               <input id="setExtraCatFee" type="number" min="0" class="w-full h-11 px-3.5 rounded-xl border border-borderwarm bg-bgcream/50 focus:bg-white focus:ring-2 focus:ring-terra-500/40 outline-none text-sm font-semibold">
             </div>
             <div class="sm:col-span-2">
@@ -469,6 +496,30 @@
               <input id="setPaymentInfo" type="text" class="w-full h-11 px-3.5 rounded-xl border border-borderwarm bg-bgcream/50 focus:bg-white focus:ring-2 focus:ring-terra-500/40 outline-none text-sm">
             </div>
           </div>
+
+          <!-- Day Care Rates -->
+          <div class="pt-3 border-t border-borderwarm/70">
+            <p class="font-display font-semibold text-xs text-warmbrown-700 mb-2.5">เรทราคา Day Care (เฉพาะห้อง COZY)</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] text-stone-500 mb-1">ไม่เกิน 2 ชม. (฿)</label>
+                <input id="setDc2" type="number" min="0" class="w-full h-10 px-3 rounded-xl border border-borderwarm text-sm font-semibold">
+              </div>
+              <div>
+                <label class="block text-[11px] text-stone-500 mb-1">> 2–4 ชม. (฿)</label>
+                <input id="setDc4" type="number" min="0" class="w-full h-10 px-3 rounded-xl border border-borderwarm text-sm font-semibold">
+              </div>
+              <div>
+                <label class="block text-[11px] text-stone-500 mb-1">> 4–6 ชม. (฿)</label>
+                <input id="setDc6" type="number" min="0" class="w-full h-10 px-3 rounded-xl border border-borderwarm text-sm font-semibold">
+              </div>
+              <div>
+                <label class="block text-[11px] text-stone-500 mb-1">> 6 ชม. (รายวัน ฿)</label>
+                <input id="setDcFull" type="number" min="0" class="w-full h-10 px-3 rounded-xl border border-borderwarm text-sm font-semibold">
+              </div>
+            </div>
+          </div>
+
           <div class="flex justify-end">
             <button onclick="saveGeneralSettings()" class="px-5 py-2.5 rounded-xl bg-terra-500 hover:bg-terra-600 text-white font-display text-xs font-semibold shadow-sm transition">บันทึกการตั้งค่า</button>
           </div>
@@ -477,7 +528,7 @@
         <div class="bg-white rounded-2xl border border-borderwarm p-5 room-card space-y-4">
           <div class="flex items-center justify-between border-b border-borderwarm/70 pb-3">
             <h3 class="font-display font-bold text-base text-stone-800 flex items-center gap-2">
-              <i data-lucide="bed-double" class="w-5 h-5 text-terra-500"></i> จัดการห้องพัก
+              <i data-lucide="bed-double" class="w-5 h-5 text-terra-500"></i> จัดการห้องพัก (12 ห้อง)
             </h3>
             <button onclick="openEditRoomModal(null)" class="px-3.5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-display text-xs font-semibold flex items-center gap-1.5 transition">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i> เพิ่มห้องพัก
@@ -560,83 +611,38 @@
   <textarea id="clipboardHelper" class="fixed -left-[9999px] top-0" readonly></textarea>
 
   <script>
-    // ==================== UTILITIES & DATES ====================
-    const STORAGE_KEY = 'good_mood_cat_hotel_pms_v4';
+    // ==================== CONSTANTS & DATES ====================
+    const STORAGE_KEY = 'good_mood_cat_hotel_pms_v5';
 
     const THAI_HOLIDAYS = {
       // 2568 (2025)
-      '2025-01-01': 'วันขึ้นปีใหม่',
-      '2025-02-12': 'วันมาฆบูชา',
-      '2025-04-06': 'วันจักรี',
-      '2025-04-07': 'ชดเชยวันจักรี',
-      '2025-04-13': 'วันสงกรานต์',
-      '2025-04-14': 'วันสงกรานต์',
-      '2025-04-15': 'วันสงกรานต์',
-      '2025-04-16': 'ชดเชยวันสงกรานต์',
-      '2025-05-01': 'วันแรงงาน',
-      '2025-05-04': 'วันฉัตรมงคล',
-      '2025-05-05': 'ชดเชยวันฉัตรมงคล',
-      '2025-05-11': 'วันวิสาขบูชา',
-      '2025-05-12': 'ชดเชยวันวิสาขบูชา',
-      '2025-06-03': 'วันเฉลิมฯ พระราชินี',
-      '2025-07-10': 'วันอาสาฬหบูชา',
-      '2025-07-11': 'วันเข้าพรรษา',
-      '2025-07-28': 'วันเฉลิมฯ ร.10',
-      '2025-08-12': 'วันแม่แห่งชาติ',
-      '2025-10-13': 'วันนวมินทรมหาราช',
-      '2025-10-23': 'วันปิยมหาราช',
-      '2025-12-05': 'วันพ่อแห่งชาติ',
-      '2025-12-10': 'วันรัฐธรรมนูญ',
-      '2025-12-31': 'วันสิ้นปี',
+      '2025-01-01': 'วันขึ้นปีใหม่', '2025-02-12': 'วันมาฆบูชา', '2025-04-06': 'วันจักรี', '2025-04-07': 'ชดเชยวันจักรี',
+      '2025-04-13': 'วันสงกรานต์', '2025-04-14': 'วันสงกรานต์', '2025-04-15': 'วันสงกรานต์', '2025-04-16': 'ชดเชยวันสงกรานต์',
+      '2025-05-01': 'วันแรงงาน', '2025-05-04': 'วันฉัตรมงคล', '2025-05-05': 'ชดเชยวันฉัตรมงคล',
+      '2025-05-11': 'วันวิสาขบูชา', '2025-05-12': 'ชดเชยวันวิสาขบูชา', '2025-06-03': 'วันเฉลิมฯ พระราชินี',
+      '2025-07-10': 'วันอาสาฬหบูชา', '2025-07-11': 'วันเข้าพรรษา', '2025-07-28': 'วันเฉลิมฯ ร.10',
+      '2025-08-12': 'วันแม่แห่งชาติ', '2025-10-13': 'วันนวมินทรมหาราช', '2025-10-23': 'วันปิยมหาราช',
+      '2025-12-05': 'วันพ่อแห่งชาติ', '2025-12-10': 'วันรัฐธรรมนูญ', '2025-12-31': 'วันสิ้นปี',
       // 2569 (2026)
-      '2026-01-01': 'วันขึ้นปีใหม่',
-      '2026-03-03': 'วันมาฆบูชา',
-      '2026-04-06': 'วันจักรี',
-      '2026-04-13': 'วันสงกรานต์',
-      '2026-04-14': 'วันสงกรานต์',
-      '2026-04-15': 'วันสงกรานต์',
-      '2026-05-01': 'วันแรงงาน',
-      '2026-05-04': 'วันฉัตรมงคล',
-      '2026-05-31': 'วันวิสาขบูชา',
-      '2026-06-01': 'ชดเชยวันวิสาขบูชา',
-      '2026-06-03': 'วันเฉลิมฯ พระราชินี',
-      '2026-07-28': 'วันเฉลิมฯ ร.10',
-      '2026-07-29': 'วันอาสาฬหบูชา',
-      '2026-07-30': 'วันเข้าพรรษา',
-      '2026-08-12': 'วันแม่แห่งชาติ',
-      '2026-10-13': 'วันนวมินทรมหาราช',
-      '2026-10-23': 'วันปิยมหาราช',
-      '2026-12-05': 'วันพ่อแห่งชาติ',
-      '2026-12-07': 'ชดเชยวันพ่อแห่งชาติ',
-      '2026-12-10': 'วันรัฐธรรมนูญ',
-      '2026-12-31': 'วันสิ้นปี',
+      '2026-01-01': 'วันขึ้นปีใหม่', '2026-03-03': 'วันมาฆบูชา', '2026-04-06': 'วันจักรี',
+      '2026-04-13': 'วันสงกรานต์', '2026-04-14': 'วันสงกรานต์', '2026-04-15': 'วันสงกรานต์',
+      '2026-05-01': 'วันแรงงาน', '2026-05-04': 'วันฉัตรมงคล', '2026-05-31': 'วันวิสาขบูชา',
+      '2026-06-01': 'ชดเชยวันวิสาขบูชา', '2026-06-03': 'วันเฉลิมฯ พระราชินี', '2026-07-28': 'วันเฉลิมฯ ร.10',
+      '2026-07-29': 'วันอาสาฬหบูชา', '2026-07-30': 'วันเข้าพรรษา', '2026-08-12': 'วันแม่แห่งชาติ',
+      '2026-10-13': 'วันนวมินทรมหาราช', '2026-10-23': 'วันปิยมหาราช', '2026-12-05': 'วันพ่อแห่งชาติ',
+      '2026-12-07': 'ชดเชยวันพ่อแห่งชาติ', '2026-12-10': 'วันรัฐธรรมนูญ', '2026-12-31': 'วันสิ้นปี',
       // 2570 (2027)
-      '2027-01-01': 'วันขึ้นปีใหม่',
-      '2027-02-21': 'วันมาฆบูชา',
-      '2027-02-22': 'ชดเชยวันมาฆบูชา',
-      '2027-04-06': 'วันจักรี',
-      '2027-04-13': 'วันสงกรานต์',
-      '2027-04-14': 'วันสงกรานต์',
-      '2027-04-15': 'วันสงกรานต์',
-      '2027-05-01': 'วันแรงงาน',
-      '2027-05-04': 'วันฉัตรมงคล',
-      '2027-05-20': 'วันวิสาขบูชา',
-      '2027-06-03': 'วันเฉลิมฯ พระราชินี',
-      '2027-07-18': 'วันอาสาฬหบูชา',
-      '2027-07-19': 'วันเข้าพรรษา',
-      '2027-07-28': 'วันเฉลิมฯ ร.10',
-      '2027-08-12': 'วันแม่แห่งชาติ',
-      '2027-10-13': 'วันนวมินทรมหาราช',
-      '2027-10-23': 'วันปิยมหาราช',
-      '2027-12-05': 'วันพ่อแห่งชาติ',
-      '2027-12-06': 'ชดเชยวันพ่อแห่งชาติ',
-      '2027-12-10': 'วันรัฐธรรมนูญ',
-      '2027-12-31': 'วันสิ้นปี',
+      '2027-01-01': 'วันขึ้นปีใหม่', '2027-02-21': 'วันมาฆบูชา', '2027-02-22': 'ชดเชยวันมาฆบูชา',
+      '2027-04-06': 'วันจักรี', '2027-04-13': 'วันสงกรานต์', '2027-04-14': 'วันสงกรานต์', '2027-04-15': 'วันสงกรานต์',
+      '2027-05-01': 'วันแรงงาน', '2027-05-04': 'วันฉัตรมงคล', '2027-05-20': 'วันวิสาขบูชา',
+      '2027-06-03': 'วันเฉลิมฯ พระราชินี', '2027-07-18': 'วันอาสาฬหบูชา', '2027-07-19': 'วันเข้าพรรษา',
+      '2027-07-28': 'วันเฉลิมฯ ร.10', '2027-08-12': 'วันแม่แห่งชาติ', '2027-10-13': 'วันนวมินทรมหาราช',
+      '2027-10-23': 'วันปิยมหาราช', '2027-12-05': 'วันพ่อแห่งชาติ', '2027-12-06': 'ชดเชยวันพ่อแห่งชาติ',
+      '2027-12-10': 'วันรัฐธรรมนูญ', '2027-12-31': 'วันสิ้นปี',
     };
 
-    // Approximate Thai Buddhist Holy Days (วันพระ) based on synodic lunar cycle (29.530588853 days)
     function getWanPhraInfo(dateStr) {
-      const ref = new Date('2025-01-13T00:00:00').getTime(); // ขึ้น 15 ค่ำ เดือน 2 ปี 2568
+      const ref = new Date('2025-01-13T00:00:00').getTime();
       const cur = new Date(dateStr + 'T00:00:00').getTime();
       const diffD = Math.round((cur - ref) / 86400000);
       const synodic = 29.530588853;
@@ -688,94 +694,141 @@
       return ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'][mIdx];
     }
 
-    // ==================== DEFAULT STATE & MOCK DATA ====================
+    // ==================== DEFAULT STATE (12 ROOMS & NEW PRICING) ====================
     const DEFAULT_STATE = {
       settings: {
         hotelName: 'Good Mood Cat Hotel',
-        paymentInfo: 'พร้อมเพย์ 089-123-4567 (ชื่อบัญชี กู๊ดมู้ด แคท โฮเทล)',
+        lineId: '@goodmoodcat',
+        phone: '082-2355667',
+        paymentInfo: 'พร้อมเพย์ 082-2355667 (โรงแรมแมว Good Mood)',
         extraCatFee: 100,
+        dayCareRates: {
+          upTo2h: 150,
+          upTo4h: 200,
+          upTo6h: 250,
+          over6h: 350
+        },
         firebaseConfig: ''
       },
       rooms: [
-        { id: 'r1', name: 'Standard 1', type: 'Standard', price: 350, maxCats: 1, extraFee: 100, manualCleaning: false },
-        { id: 'r2', name: 'Standard 2', type: 'Standard', price: 350, maxCats: 1, extraFee: 100, manualCleaning: true },
-        { id: 'r3', name: 'Standard 3', type: 'Standard', price: 350, maxCats: 1, extraFee: 100, manualCleaning: false },
-        { id: 'r4', name: 'Standard 4', type: 'Standard', price: 350, maxCats: 1, extraFee: 100, manualCleaning: false },
-        { id: 'r5', name: 'Deluxe 1', type: 'Deluxe', price: 500, maxCats: 2, extraFee: 100, manualCleaning: false },
-        { id: 'r6', name: 'Deluxe 2', type: 'Deluxe', price: 500, maxCats: 2, extraFee: 100, manualCleaning: false },
-        { id: 'r7', name: 'VIP 1', type: 'VIP', price: 700, maxCats: 3, extraFee: 100, manualCleaning: false },
-        { id: 'r8', name: 'VIP 2', type: 'VIP', price: 700, maxCats: 3, extraFee: 100, manualCleaning: false },
+        // COZY (6 Rooms: Overnight & Day Care)
+        { id: 'c1', name: 'COZY 01', type: 'COZY', size: '100×70×100 ซม.', capacityText: '1–2 ตัว', price: 350, maxCats: 2, allowDayCare: true, extraFee: 100, manualCleaning: false },
+        { id: 'c2', name: 'COZY 02', type: 'COZY', size: '100×70×100 ซม.', capacityText: '1–2 ตัว', price: 350, maxCats: 2, allowDayCare: true, extraFee: 100, manualCleaning: false },
+        { id: 'c3', name: 'COZY 03', type: 'COZY', size: '100×70×100 ซม.', capacityText: '1–2 ตัว', price: 350, maxCats: 2, allowDayCare: true, extraFee: 100, manualCleaning: true },
+        { id: 'c4', name: 'COZY 04', type: 'COZY', size: '100×70×100 ซม.', capacityText: '1–2 ตัว', price: 350, maxCats: 2, allowDayCare: true, extraFee: 100, manualCleaning: false },
+        { id: 'c5', name: 'COZY 05', type: 'COZY', size: '100×70×100 ซม.', capacityText: '1–2 ตัว', price: 350, maxCats: 2, allowDayCare: true, extraFee: 100, manualCleaning: false },
+        { id: 'c6', name: 'COZY 06', type: 'COZY', size: '100×70×100 ซม.', capacityText: '1–2 ตัว', price: 350, maxCats: 2, allowDayCare: true, extraFee: 100, manualCleaning: false },
+        // PLUS (4 Rooms: Overnight only)
+        { id: 'p1', name: 'PLUS 01', type: 'PLUS', size: '150×70×100 ซม.', capacityText: '2–3 ตัว', price: 500, maxCats: 3, allowDayCare: false, extraFee: 100, manualCleaning: false },
+        { id: 'p2', name: 'PLUS 02', type: 'PLUS', size: '150×70×100 ซม.', capacityText: '2–3 ตัว', price: 500, maxCats: 3, allowDayCare: false, extraFee: 100, manualCleaning: false },
+        { id: 'p3', name: 'PLUS 03', type: 'PLUS', size: '150×70×100 ซม.', capacityText: '2–3 ตัว', price: 500, maxCats: 3, allowDayCare: false, extraFee: 100, manualCleaning: false },
+        { id: 'p4', name: 'PLUS 04', type: 'PLUS', size: '150×70×100 ซม.', capacityText: '2–3 ตัว', price: 500, maxCats: 3, allowDayCare: false, extraFee: 100, manualCleaning: false },
+        // VIP (2 Rooms: Overnight only)
+        { id: 'v1', name: 'VIP 01', type: 'VIP', size: '100×70×200 ซม.', capacityText: '3–4 ตัว', price: 650, maxCats: 4, allowDayCare: false, extraFee: 100, manualCleaning: false },
+        { id: 'v2', name: 'VIP 02', type: 'VIP', size: '100×70×200 ซม.', capacityText: '3–4 ตัว', price: 650, maxCats: 4, allowDayCare: false, extraFee: 100, manualCleaning: false },
       ],
       bookings: [
         {
           id: 'bk-1',
-          roomId: 'r1',
+          roomId: 'c1',
+          serviceType: 'OVERNIGHT',
           ownerName: 'คุณพลอยใส',
-          contact: '081-555-1234 / @ploycat',
-          catNames: 'ส้มจี๊ด',
-          catCount: 1,
-          checkIn: getTodayISO(-2),
+          contact: '081-555-1234',
+          catNames: 'ส้มจี๊ด, ไข่ตุ๋น',
+          catCount: 2,
+          checkIn: getTodayISO(-1),
           checkOut: getTodayISO(2),
-          deposit: 350,
-          notes: 'ทานอาหารเม็ดเช้า-เย็น ขี้อ้อน ชอบให้เกาคาง',
+          dayCareHours: 0,
+          deposit: 450,
+          notes: 'เปิดเชื่อมกล้อง CCTV 24 ชม. เจ้าของชอบดูช่วงเย็น',
           status: 'CHECKED_IN',
           checkoutData: null,
           createdAt: new Date().toISOString()
         },
         {
           id: 'bk-2',
-          roomId: 'r5',
+          roomId: 'c2',
+          serviceType: 'DAYCARE',
+          ownerName: 'คุณมีนา',
+          contact: '089-444-3210 / @meena',
+          catNames: 'โมจิ',
+          catCount: 1,
+          checkIn: getTodayISO(0),
+          checkOut: getTodayISO(0),
+          dayCareHours: 3.5,
+          timeIn: '10:00',
+          timeOut: '13:30',
+          deposit: 0,
+          notes: 'ฝาก Day Care ช่วงทำธุระ น้องขี้กลัวเสียงดัง',
+          status: 'CHECKED_IN',
+          checkoutData: null,
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'bk-3',
+          roomId: 'p1',
+          serviceType: 'OVERNIGHT',
           ownerName: 'คุณก้องภพ',
           contact: '089-888-7766',
           catNames: 'ถุงเงิน, ถุงทอง',
           catCount: 2,
           checkIn: getTodayISO(1),
           checkOut: getTodayISO(4),
-          deposit: 500,
-          notes: 'ลูกค้าเตรียมทรายแมวเต้าหู้มาเอง',
+          dayCareHours: 0,
+          deposit: 600,
+          notes: 'จองล่วงหน้า 3 คืน ใช้ทรายแมวฟรีของทางร้าน',
           status: 'RESERVED',
           checkoutData: null,
           createdAt: new Date().toISOString()
         },
         {
-          id: 'bk-3',
-          roomId: 'r7',
+          id: 'bk-4',
+          roomId: 'v1',
+          serviceType: 'OVERNIGHT',
           ownerName: 'คุณแพรวา',
-          contact: '082-333-4455 / @praewa',
+          contact: '082-333-4455',
           catNames: 'ลาเต้, มอคค่า, ชาไทย',
           catCount: 3,
           checkIn: getTodayISO(-1),
           checkOut: getTodayISO(3),
-          deposit: 700,
-          notes: 'น้องชาไทยต้องป้อนยาบำรุงหลังอาหารเย็น 1 เม็ด',
+          dayCareHours: 0,
+          deposit: 850,
+          notes: 'น้องชาไทยต้องป้อนยาบำรุงหลังอาหารเย็น 1 เม็ด (บริการฟรี)',
           status: 'CHECKED_IN',
           checkoutData: null,
           createdAt: new Date().toISOString()
         },
         {
-          id: 'bk-4',
-          roomId: 'r3',
-          ownerName: 'คุณณัฐวุฒิ',
-          contact: '086-777-2211',
+          id: 'bk-5',
+          roomId: 'c4',
+          serviceType: 'DAYCARE',
+          ownerName: 'คุณธนพล',
+          contact: '086-111-2233',
           catNames: 'ก้อนเมฆ',
           catCount: 1,
-          checkIn: getTodayISO(-4),
+          checkIn: getTodayISO(-1),
           checkOut: getTodayISO(-1),
-          deposit: 350,
-          notes: 'เรียบร้อยดี ไม่ดื้อ',
+          dayCareHours: 5,
+          timeIn: '09:00',
+          timeOut: '14:00',
+          deposit: 0,
+          notes: 'เรียบร้อยดี',
           status: 'COMPLETED',
           checkoutData: {
+            serviceType: 'DAYCARE',
             date: getTodayISO(-1),
-            nights: 3,
-            roomTotal: 1050,
+            nights: 0,
+            hours: 5,
+            baseRateLabel: 'Day Care (>4–6 ชม.)',
+            roomTotal: 250,
             extraCatCount: 0,
             extraCatTotal: 0,
-            foodFee: 90,
+            foodFee: 0,
             litterFee: 0,
             specialFee: 0,
             discountAmount: 0,
-            grandTotal: 1140,
-            balancePaid: 790
+            grandTotal: 250,
+            balancePaid: 250
           },
           createdAt: new Date().toISOString()
         }
@@ -786,7 +839,8 @@
     let activeTab = 'rooms';
     let roomFilter = 'ALL';
     let bookingFilter = 'ALL';
-    let calendarView = 'desk'; // 'desk' | 'matrix'
+    let serviceFilter = 'ALL';
+    let calendarView = 'desk';
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth();
     let db = null;
@@ -797,6 +851,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           state = JSON.parse(raw);
+          if (!state.settings.dayCareRates) {
+            state.settings.dayCareRates = { upTo2h: 150, upTo4h: 200, upTo6h: 250, over6h: 350 };
+          }
         } else {
           state = JSON.parse(JSON.stringify(DEFAULT_STATE));
           saveState();
@@ -810,7 +867,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         if (db) {
-          db.collection('goodMoodCatHotel').doc('pmsState').set({
+          db.collection('goodMoodCatHotel').doc('pmsStateV5').set({
             payload: JSON.stringify(state),
             updatedAt: new Date().toISOString()
           }).catch(() => {});
@@ -842,7 +899,7 @@
         db = firebase.firestore();
         db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
 
-        db.collection('goodMoodCatHotel').doc('pmsState').onSnapshot(doc => {
+        db.collection('goodMoodCatHotel').doc('pmsStateV5').onSnapshot(doc => {
           if (doc.exists && doc.data().payload) {
             state = JSON.parse(doc.data().payload);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -875,7 +932,15 @@
     window.addEventListener('online', updateNetworkBadges);
     window.addEventListener('offline', updateNetworkBadges);
 
-    // ==================== CORE HELPERS ====================
+    // ==================== PRICING HELPER ====================
+    function getDayCareRate(hours) {
+      const rates = state.settings.dayCareRates || { upTo2h: 150, upTo4h: 200, upTo6h: 250, over6h: 350 };
+      if (hours <= 2) return { price: rates.upTo2h, label: 'Day Care (ไม่เกิน 2 ชม.)' };
+      if (hours <= 4) return { price: rates.upTo4h, label: 'Day Care (>2–4 ชม.)' };
+      if (hours <= 6) return { price: rates.upTo6h, label: 'Day Care (>4–6 ชม.)' };
+      return { price: rates.over6h, label: 'Day Care (>6 ชม. คิดอัตรารายวัน)' };
+    }
+
     function getRoomById(id) {
       return state.rooms.find(r => r.id === id);
     }
@@ -888,7 +953,7 @@
       if (room.manualCleaning) return { code: 'CLEANING', booking: null };
 
       const reserved = state.bookings
-        .filter(b => b.roomId === room.id && b.status === 'RESERVED' && b.checkOut > today)
+        .filter(b => b.roomId === room.id && b.status === 'RESERVED' && (b.serviceType === 'DAYCARE' ? b.checkIn >= today : b.checkOut > today))
         .sort((a, b) => a.checkIn.localeCompare(b.checkIn))[0];
       if (reserved) return { code: 'RESERVED', booking: reserved };
 
@@ -896,20 +961,19 @@
     }
 
     function getBookingForRoomOnDate(roomId, dateStr) {
-      return state.bookings.find(b =>
-        b.roomId === roomId &&
-        (b.status === 'CHECKED_IN' || b.status === 'RESERVED') &&
-        dateStr >= b.checkIn &&
-        dateStr < b.checkOut
-      ) || null;
+      return state.bookings.find(b => {
+        if (b.roomId !== roomId || (b.status !== 'CHECKED_IN' && b.status !== 'RESERVED')) return false;
+        if (b.serviceType === 'DAYCARE') return dateStr === b.checkIn;
+        return dateStr >= b.checkIn && dateStr < b.checkOut;
+      }) || null;
     }
 
     // ==================== NAVIGATION ====================
     const TAB_META = {
-      rooms: { title: 'ผังห้องพัก (Room Dashboard)', sub: 'ภาพรวมสถานะห้องพักทั้งหมดและอัตราการเข้าพักแบบเรียลไทม์' },
-      calendar: { title: 'ปฏิทินตั้งโต๊ะไทย (Real-time)', sub: 'แสดงวันหยุดนักขัตฤกษ์ไทย วันพระ และคิวเข้าพักของทุกห้อง' },
-      bookings: { title: 'รายการจอง & สรุปรายรับ', sub: 'ติดตามยอดรายรับเดือนนี้ เงินมัดจำคงค้าง และคัดลอกใบเสร็จย้อนหลัง' },
-      settings: { title: 'ตั้งค่า & ซิงก์ข้อมูล', sub: 'ข้อมูลโรงแรม ราคาห้องพัก สำรองข้อมูล และเชื่อมต่อ Firebase' }
+      rooms: { title: 'ผังห้องพัก (Room Dashboard)', sub: 'ภาพรวมห้องพักทั้งหมด 12 ห้อง (COZY / PLUS / VIP) รองรับรายวันและ Day Care' },
+      calendar: { title: 'ปฏิทินตั้งโต๊ะไทย (Real-time)', sub: 'แสดงวันหยุดนักขัตฤกษ์ไทย วันพระ และคิวเข้าพักของทั้ง 12 ห้อง' },
+      bookings: { title: 'รายการจอง & สรุปรายรับ', sub: 'ติดตามยอดรายรับรายเดือน แยกตามรายวัน/Day Care และคัดลอกใบเสร็จย้อนหลัง' },
+      settings: { title: 'ตั้งค่า & ซิงก์ข้อมูล', sub: 'ข้อมูลโรงแรม เรทราคา Day Care ห้องพัก สำรองข้อมูล และ Firebase' }
     };
 
     function switchTab(tab) {
@@ -943,7 +1007,7 @@
     function setRoomFilter(f) {
       roomFilter = f;
       const styles = {
-        ALL: 'bg-stone-800 text-white border-transparent',
+        ALL: 'bg-warmbrown-600 text-white border-transparent',
         AVAILABLE: 'bg-sage-500 text-white border-transparent',
         OCCUPIED: 'bg-terra-500 text-white border-transparent',
         RESERVED: 'bg-slateb-500 text-white border-transparent',
@@ -959,6 +1023,8 @@
     function renderRooms() {
       const hotelName = state.settings.hotelName || 'Good Mood Cat Hotel';
       document.querySelectorAll('.sidebar-hotel-name, .mobile-hotel-name, .desk-hotel-name').forEach(el => el.textContent = hotelName);
+      document.querySelectorAll('.hotel-line-label').forEach(el => el.textContent = state.settings.lineId || '@goodmoodcat');
+      document.querySelectorAll('.hotel-phone-label').forEach(el => el.textContent = state.settings.phone || '082-2355667');
 
       let cAvail = 0, cOcc = 0, cRes = 0, cClean = 0;
       const enriched = state.rooms.map(r => {
@@ -1004,25 +1070,39 @@
         return;
       }
 
+      const typeOrder = ['COZY', 'PLUS', 'VIP'];
+      const typeMeta = {
+        COZY: { title: 'COZY — 6 ห้อง', desc: '100×70×100 ซม. • 1–2 ตัว • รายวัน 350฿ / Day Care 150–350฿' },
+        PLUS: { title: 'PLUS — 4 ห้อง', desc: '150×70×100 ซม. • 2–3 ตัว • เฉพาะรายวัน 500฿/คืน' },
+        VIP: { title: 'VIP — 2 ห้อง', desc: '100×70×200 ซม. • 3–4 ตัว • เฉพาะรายวัน 650฿/คืน' }
+      };
+
       const groups = {};
       filtered.forEach(item => {
-        if (!groups[item.room.type]) groups[item.room.type] = [];
-        groups[item.room.type].push(item);
+        const key = item.room.type.toUpperCase();
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(item);
       });
 
-      container.innerHTML = Object.entries(groups).map(([typeName, items]) => `
-        <div class="space-y-3">
-          <div class="flex items-center gap-2">
-            <h3 class="font-display font-bold text-sm sm:text-base text-stone-700">${typeName} Room</h3>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-display font-semibold bg-white border border-borderwarm text-stone-500">${items.length} ห้อง</span>
-            <div class="flex-1 h-px bg-borderwarm/80"></div>
-          </div>
+      const orderedKeys = [...typeOrder.filter(k => groups[k]), ...Object.keys(groups).filter(k => !typeOrder.includes(k))];
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            ${items.map(({ room, st }) => buildRoomCardHTML(room, st)).join('')}
+      container.innerHTML = orderedKeys.map(key => {
+        const items = groups[key];
+        const meta = typeMeta[key] || { title: `${key} — ${items.length} ห้อง`, desc: '' };
+        return `
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-display font-bold text-sm sm:text-base text-warmbrown-700">${meta.title}</h3>
+              ${meta.desc ? `<span class="text-xs text-stone-500">(${meta.desc})</span>` : ''}
+              <div class="flex-1 h-px bg-borderwarm/80 min-w-[40px]"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${items.map(({ room, st }) => buildRoomCardHTML(room, st)).join('')}
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       lucide.createIcons();
     }
@@ -1043,21 +1123,38 @@
       }
 
       const bk = st.booking;
+      const isDayCare = bk && bk.serviceType === 'DAYCARE';
+
       let stayProgressHTML = '';
       if (bk && st.code === 'OCCUPIED') {
-        const totalNights = diffNights(bk.checkIn, bk.checkOut);
-        const passed = Math.max(0, Math.min(totalNights, diffDays(bk.checkIn, getTodayISO(0))));
-        const pct = Math.round((passed / totalNights) * 100);
-        stayProgressHTML = `
-          <div class="mt-2.5 space-y-1">
-            <div class="flex justify-between text-[10px] font-medium text-stone-500">
-              <span>ความคืบหน้าการเข้าพัก</span>
-              <span class="font-display font-semibold text-terra-600">วันที่ ${passed}/${totalNights}</span>
-            </div>
-            <div class="w-full h-1.5 bg-terra-100/70 rounded-full overflow-hidden">
-              <div class="h-full bg-terra-500 rounded-full" style="width:${pct}%"></div>
-            </div>
-          </div>`;
+        if (isDayCare) {
+          const hrs = bk.dayCareHours || 2;
+          const pct = Math.min(100, Math.round((hrs / 6) * 100));
+          stayProgressHTML = `
+            <div class="mt-2.5 space-y-1">
+              <div class="flex justify-between text-[10px] font-medium text-stone-500">
+                <span>เวลาฝาก Day Care</span>
+                <span class="font-display font-semibold text-warmbrown-600">${hrs} ชม. ${bk.timeIn ? `(${bk.timeIn}–${bk.timeOut || '...'})` : ''}</span>
+              </div>
+              <div class="w-full h-1.5 bg-warmbrown-100 rounded-full overflow-hidden">
+                <div class="h-full bg-warmbrown-500 rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        } else {
+          const totalNights = diffNights(bk.checkIn, bk.checkOut);
+          const passed = Math.max(0, Math.min(totalNights, diffDays(bk.checkIn, getTodayISO(0))));
+          const pct = Math.round((passed / totalNights) * 100);
+          stayProgressHTML = `
+            <div class="mt-2.5 space-y-1">
+              <div class="flex justify-between text-[10px] font-medium text-stone-500">
+                <span>ความคืบหน้าการเข้าพัก</span>
+                <span class="font-display font-semibold text-terra-600">วันที่ ${passed}/${totalNights}</span>
+              </div>
+              <div class="w-full h-1.5 bg-terra-100/70 rounded-full overflow-hidden">
+                <div class="h-full bg-terra-500 rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }
       }
 
       return `
@@ -1067,8 +1164,13 @@
           <div class="p-4 pl-5 flex-1 flex flex-col">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h4 class="font-display font-bold text-base text-stone-800 leading-tight">${room.name}</h4>
-                <p class="text-xs text-stone-500 mt-0.5"><span class="font-display font-semibold text-stone-700">${room.price.toLocaleString()}฿</span>/คืน • สูงสุด ${room.maxCats} ตัว</p>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-display font-bold text-base text-warmbrown-700 leading-tight">${room.name}</h4>
+                  ${room.allowDayCare ? `<span class="text-[9.5px] font-display font-semibold px-1.5 py-0.5 rounded bg-warmbrown-50 text-warmbrown-600 border border-warmbrown-100">Day Care ได้</span>` : ''}
+                </div>
+                <p class="text-xs text-stone-500 mt-0.5">
+                  <span class="font-display font-semibold text-stone-700">${room.price.toLocaleString()}฿</span>/คืน • ${room.capacityText || `สูงสุด ${room.maxCats} ตัว`}
+                </p>
               </div>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-display font-semibold border shrink-0 ${theme.badge}">
                 <span class="w-1.5 h-1.5 rounded-full ${theme.dot}"></span>${theme.label}
@@ -1080,12 +1182,12 @@
                 <div onclick="openBookingDetailModal('${bk.id}')" class="cursor-pointer p-3 rounded-xl bg-bgcream/90 hover:bg-bgcream border border-borderwarm/80 transition space-y-1">
                   <div class="flex items-center justify-between gap-1">
                     <p class="font-display font-bold text-sm text-stone-800 truncate">🐱 ${bk.catNames}</p>
-                    <span class="text-[10px] font-display font-semibold px-1.5 py-0.5 rounded bg-white border border-borderwarm text-stone-600 shrink-0">${bk.catCount} ตัว</span>
+                    <span class="text-[10px] font-display font-semibold px-1.5 py-0.5 rounded shrink-0 ${isDayCare ? 'bg-warmbrown-500 text-white' : 'bg-terra-100 text-terra-700'}">${isDayCare ? 'Day Care' : 'รายวัน'}</span>
                   </div>
-                  <p class="text-xs text-stone-600 truncate">ผู้ปกครอง: ${bk.ownerName}</p>
+                  <p class="text-xs text-stone-600 truncate">ผู้ปกครอง: ${bk.ownerName} (${bk.catCount} ตัว)</p>
                   <p class="text-[11px] text-stone-500 flex items-center gap-1 pt-0.5">
-                    <i data-lucide="calendar" class="w-3 h-3 text-stone-400"></i>
-                    ${formatThaiDate(bk.checkIn)} – ${formatThaiDate(bk.checkOut)}
+                    <i data-lucide="${isDayCare ? 'clock' : 'calendar'}" class="w-3 h-3 text-stone-400"></i>
+                    ${isDayCare ? `${formatThaiDate(bk.checkIn)} • ${bk.dayCareHours || 0} ชม.` : `${formatThaiDate(bk.checkIn)} – ${formatThaiDate(bk.checkOut)}`}
                   </p>
                   ${stayProgressHTML}
                 </div>
@@ -1111,7 +1213,7 @@
             ` : ''}
 
             ${st.code === 'OCCUPIED' ? `
-              <button onclick="openBookingDetailModal('${bk.id}')" class="px-3 py-2.5 rounded-xl bg-bgcream hover:bg-borderwarm/70 border border-borderwarm text-stone-700 font-display text-xs font-medium transition">ดูรายละเอียด</button>
+              <button onclick="openBookingDetailModal('${bk.id}')" class="px-3 py-2.5 rounded-xl bg-bgcream hover:bg-borderwarm/70 border border-borderwarm text-stone-700 font-display text-xs font-medium transition">ดูข้อมูล</button>
               <button onclick="openCheckoutModal('${bk.id}')" class="flex-1 py-2.5 rounded-xl bg-terra-500 hover:bg-terra-600 active:scale-[0.98] text-white font-display text-xs font-semibold flex items-center justify-center gap-1 transition">
                 <i data-lucide="calculator" class="w-3.5 h-3.5"></i> เช็กเอาท์ & คิดเงิน
               </button>
@@ -1243,12 +1345,14 @@
         const bk = getBookingForRoomOnDate(r.id, dateStr);
         if (bk) {
           const isOcc = bk.status === 'CHECKED_IN';
+          const isDC = bk.serviceType === 'DAYCARE';
           return `
             <div class="p-3 rounded-xl border border-borderwarm bg-bgcream/70 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-semibold text-white ${isOcc ? 'bg-terra-500' : 'bg-slateb-500'}">${isOcc ? 'กำลังเข้าพัก' : 'จองแล้ว'}</span>
-                  <span class="font-display font-bold text-sm text-stone-800">${r.name}</span>
+                  <span class="font-display font-bold text-sm text-warmbrown-700">${r.name}</span>
+                  ${isDC ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-warmbrown-500 text-white font-display font-semibold">Day Care</span>` : ''}
                 </div>
                 <p class="text-xs text-stone-600 mt-1 truncate">🐱 ${bk.catNames} • ${bk.ownerName}</p>
               </div>
@@ -1262,7 +1366,7 @@
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-semibold bg-sage-500 text-white">ว่าง</span>
                 <span class="font-display font-bold text-sm text-stone-800">${r.name}</span>
               </div>
-              <p class="text-[11px] text-stone-500 mt-0.5">${r.price.toLocaleString()}฿/คืน • สูงสุด ${r.maxCats} ตัว</p>
+              <p class="text-[11px] text-stone-500 mt-0.5">${r.price.toLocaleString()}฿/คืน • ${r.capacityText || `สูงสุด ${r.maxCats} ตัว`}</p>
             </div>
             <button onclick="openBookingModal({ roomId: '${r.id}', checkIn: '${dateStr}' })" class="px-3 py-1.5 rounded-lg bg-sage-500 hover:bg-sage-600 text-white text-xs font-display font-semibold shrink-0">+ จอง</button>
           </div>`;
@@ -1289,14 +1393,14 @@
       const dayLabels = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
 
       let html = `<thead><tr class="bg-bgcream text-stone-700">
-        <th class="sticky-col bg-bgcream border-b border-r border-borderwarm px-3 py-2.5 text-left font-display font-bold min-w-[130px]">ห้องพัก</th>`;
+        <th class="sticky-col bg-bgcream border-b border-r border-borderwarm px-3 py-2.5 text-left font-display font-bold min-w-[125px]">ห้องพัก</th>`;
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dt = new Date(calYear, calMonth, d);
         const iso = formatDateISO(dt);
         const isToday = iso === todayISO;
         const isRed = dt.getDay() === 0 || !!THAI_HOLIDAYS[iso];
-        html += `<th class="border-b border-r border-borderwarm px-1 py-2 text-center min-w-[38px] ${isToday ? 'bg-stone-800 text-white' : (isRed ? 'bg-red-50/70 text-red-600' : '')}">
+        html += `<th class="border-b border-r border-borderwarm px-1 py-2 text-center min-w-[38px] ${isToday ? 'bg-warmbrown-600 text-white' : (isRed ? 'bg-red-50/70 text-red-600' : '')}">
           <div class="text-[9px] opacity-80">${dayLabels[dt.getDay()]}</div>
           <div class="font-display font-bold text-xs">${d}</div>
         </th>`;
@@ -1306,8 +1410,8 @@
       state.rooms.forEach(room => {
         html += `<tr>
           <td class="sticky-col bg-white border-b border-r border-borderwarm px-3 py-2.5">
-            <div class="font-display font-bold text-stone-800 text-xs">${room.name}</div>
-            <div class="text-[10px] text-stone-400">${room.type} • ${room.price}฿</div>
+            <div class="font-display font-bold text-warmbrown-700 text-xs">${room.name}</div>
+            <div class="text-[10px] text-stone-400">${room.price}฿${room.allowDayCare ? ' • DC' : ''}</div>
           </td>`;
 
         for (let d = 1; d <= daysInMonth; d++) {
@@ -1321,8 +1425,8 @@
               ? 'bg-terra-500 hover:bg-terra-600 text-white border-terra-600/20'
               : 'bg-slateb-500 hover:bg-slateb-600 text-white border-slateb-600/20';
             const isStart = bk.checkIn === iso;
-            html += `<td onclick="openBookingDetailModal('${bk.id}')" title="${bk.catNames} (${bk.ownerName})" class="cursor-pointer border-b border-r px-0.5 py-2 text-center transition ${cls}">
-              <div class="text-[9px] font-display font-semibold truncate max-w-[34px] mx-auto">${isStart ? bk.catNames.slice(0, 4) : '•'}</div>
+            html += `<td onclick="openBookingDetailModal('${bk.id}')" title="${bk.catNames} (${bk.serviceType === 'DAYCARE' ? 'Day Care' : 'รายวัน'})" class="cursor-pointer border-b border-r px-0.5 py-2 text-center transition ${cls}">
+              <div class="text-[9px] font-display font-semibold truncate max-w-[34px] mx-auto">${isStart ? (bk.serviceType === 'DAYCARE' ? 'DC' : bk.catNames.slice(0, 4)) : '•'}</div>
             </td>`;
           } else {
             const isTodayCol = iso === todayISO;
@@ -1342,9 +1446,18 @@
     function setBookingFilter(f) {
       bookingFilter = f;
       document.querySelectorAll('.bf-btn').forEach(b => {
-        b.className = 'bf-btn px-4 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0';
+        b.className = 'bf-btn px-3.5 py-2 rounded-xl font-display text-xs font-medium bg-white text-stone-600 border border-borderwarm shrink-0';
       });
-      document.getElementById(`bf-${f}`).className = 'bf-btn px-4 py-2 rounded-xl font-display text-xs font-semibold bg-stone-800 text-white shadow-sm shrink-0';
+      document.getElementById(`bf-${f}`).className = 'bf-btn px-3.5 py-2 rounded-xl font-display text-xs font-semibold bg-warmbrown-600 text-white shadow-sm shrink-0';
+      renderBookings();
+    }
+
+    function setServiceFilter(sf) {
+      serviceFilter = sf;
+      document.querySelectorAll('.sf-btn').forEach(b => {
+        b.className = 'sf-btn px-3 py-1.5 rounded-lg font-display text-xs font-medium text-stone-600 transition';
+      });
+      document.getElementById(`sf-${sf}`).className = 'sf-btn px-3 py-1.5 rounded-lg font-display text-xs font-semibold bg-stone-800 text-white transition';
       renderBookings();
     }
 
@@ -1365,9 +1478,13 @@
       document.getElementById('revCompletedCount').textContent = `${completedThisMonth.length} บิล`;
       document.getElementById('revPendingDeposit').textContent = `${pendingDeposit.toLocaleString()} ฿`;
 
-      const list = state.bookings.filter(b => bookingFilter === 'ALL' || b.status === bookingFilter);
-      const el = document.getElementById('bookingsList');
+      const list = state.bookings.filter(b => {
+        if (bookingFilter !== 'ALL' && b.status !== bookingFilter) return false;
+        if (serviceFilter !== 'ALL' && (b.serviceType || 'OVERNIGHT') !== serviceFilter) return false;
+        return true;
+      });
 
+      const el = document.getElementById('bookingsList');
       if (!list.length) {
         el.innerHTML = `<div class="bg-white rounded-2xl border border-borderwarm p-10 text-center text-stone-400">
           <i data-lucide="inbox" class="w-10 h-10 mx-auto mb-2 opacity-50"></i>
@@ -1379,6 +1496,7 @@
 
       el.innerHTML = list.map(b => {
         const room = getRoomById(b.roomId);
+        const isDC = b.serviceType === 'DAYCARE';
         let badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-display font-semibold bg-slateb-50 text-slateb-700 border border-slateb-100">จองแล้ว</span>`;
         if (b.status === 'CHECKED_IN') badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-display font-semibold bg-terra-50 text-terra-700 border border-terra-100">กำลังเข้าพัก</span>`;
         if (b.status === 'COMPLETED') badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-display font-semibold bg-sage-50 text-sage-700 border border-sage-100">เช็กเอาท์แล้ว</span>`;
@@ -1389,8 +1507,9 @@
             <div onclick="openBookingDetailModal('${b.id}')" class="cursor-pointer space-y-1">
               <div class="flex items-center gap-2 flex-wrap">
                 ${badge}
-                <span class="font-display font-bold text-stone-800">${room ? room.name : 'ห้องพัก'}</span>
-                <span class="text-xs text-stone-500">• ${formatThaiDate(b.checkIn)} – ${formatThaiDate(b.checkOut)} (${diffNights(b.checkIn, b.checkOut)} คืน)</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-display font-semibold ${isDC ? 'bg-warmbrown-500 text-white' : 'bg-bgcream text-stone-700 border border-borderwarm'}">${isDC ? 'Day Care' : 'รายวัน'}</span>
+                <span class="font-display font-bold text-warmbrown-700">${room ? room.name : 'ห้องพัก'}</span>
+                <span class="text-xs text-stone-500">• ${isDC ? `${formatThaiDate(b.checkIn)} (${b.dayCareHours || 0} ชม.)` : `${formatThaiDate(b.checkIn)} – ${formatThaiDate(b.checkOut)} (${diffNights(b.checkIn, b.checkOut)} คืน)`}</span>
               </div>
               <p class="text-sm font-semibold text-stone-800">🐱 ${b.catNames} (${b.catCount} ตัว) <span class="font-normal text-stone-500">| ${b.ownerName} (${b.contact || '-'})</span></p>
               ${b.deposit > 0 && b.status !== 'COMPLETED' && b.status !== 'CANCELLED' ? `<p class="text-xs text-slateb-600">มัดจำแล้ว: ${b.deposit.toLocaleString()} ฿</p>` : ''}
@@ -1419,22 +1538,27 @@
 
     // ==================== TAB 4: SETTINGS ====================
     function renderSettings() {
-      document.getElementById('setHotelName').value = state.settings.hotelName || '';
+      document.getElementById('setHotelName').value = state.settings.hotelName || 'Good Mood Cat Hotel';
+      document.getElementById('setLineId').value = state.settings.lineId || '@goodmoodcat';
+      document.getElementById('setPhone').value = state.settings.phone || '082-2355667';
       document.getElementById('setExtraCatFee').value = state.settings.extraCatFee ?? 100;
       document.getElementById('setPaymentInfo').value = state.settings.paymentInfo || '';
+      const dc = state.settings.dayCareRates || { upTo2h: 150, upTo4h: 200, upTo6h: 250, over6h: 350 };
+      document.getElementById('setDc2').value = dc.upTo2h;
+      document.getElementById('setDc4').value = dc.upTo4h;
+      document.getElementById('setDc6').value = dc.upTo6h;
+      document.getElementById('setDcFull').value = dc.over6h;
       document.getElementById('setFirebaseConfig').value = state.settings.firebaseConfig || '';
 
       document.getElementById('settingsRoomsList').innerHTML = state.rooms.map(r => `
         <div class="py-3 flex items-center justify-between gap-2">
           <div>
-            <p class="font-display font-semibold text-sm text-stone-800">${r.name} <span class="text-xs font-normal text-stone-400">(${r.type})</span></p>
-            <p class="text-xs text-stone-500">${r.price.toLocaleString()}฿/คืน • สูงสุด ${r.maxCats} ตัว • เพิ่มตัวละ ${(r.extraFee ?? state.settings.extraCatFee ?? 100)}฿/คืน</p>
+            <p class="font-display font-semibold text-sm text-warmbrown-700">${r.name} <span class="text-xs font-normal text-stone-400">(${r.type} • ${r.allowDayCare ? 'รายวัน + Day Care' : 'เฉพาะรายวัน'})</span></p>
+            <p class="text-xs text-stone-500">${r.price.toLocaleString()}฿/คืน • ${r.capacityText || `สูงสุด ${r.maxCats} ตัว`} • ตัวถัดไป +${r.extraFee ?? state.settings.extraCatFee ?? 100}฿</p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="openEditRoomModal('${r.id}')" class="px-3 py-1.5 rounded-xl bg-bgcream hover:bg-borderwarm/70 border border-borderwarm text-stone-700 font-display text-xs font-medium flex items-center gap-1">
-              <i data-lucide="pencil" class="w-3.5 h-3.5"></i> แก้ไข
-            </button>
-          </div>
+          <button onclick="openEditRoomModal('${r.id}')" class="px-3 py-1.5 rounded-xl bg-bgcream hover:bg-borderwarm/70 border border-borderwarm text-stone-700 font-display text-xs font-medium flex items-center gap-1">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> แก้ไข
+          </button>
         </div>
       `).join('');
 
@@ -1443,15 +1567,23 @@
 
     function saveGeneralSettings() {
       state.settings.hotelName = document.getElementById('setHotelName').value.trim() || 'Good Mood Cat Hotel';
+      state.settings.lineId = document.getElementById('setLineId').value.trim() || '@goodmoodcat';
+      state.settings.phone = document.getElementById('setPhone').value.trim() || '082-2355667';
       state.settings.extraCatFee = Math.max(0, parseFloat(document.getElementById('setExtraCatFee').value || '100'));
       state.settings.paymentInfo = document.getElementById('setPaymentInfo').value.trim();
+      state.settings.dayCareRates = {
+        upTo2h: Math.max(0, parseFloat(document.getElementById('setDc2').value || '150')),
+        upTo4h: Math.max(0, parseFloat(document.getElementById('setDc4').value || '200')),
+        upTo6h: Math.max(0, parseFloat(document.getElementById('setDc6').value || '250')),
+        over6h: Math.max(0, parseFloat(document.getElementById('setDcFull').value || '350')),
+      };
       saveState();
       renderRooms();
       showToast('บันทึกการตั้งค่าโรงแรมเรียบร้อย');
     }
 
     function openEditRoomModal(roomId) {
-      const r = roomId ? getRoomById(roomId) : { id: '', name: '', type: 'Standard', price: 350, maxCats: 1, extraFee: state.settings.extraCatFee ?? 100 };
+      const r = roomId ? getRoomById(roomId) : { id: '', name: '', type: 'COZY', price: 350, maxCats: 2, allowDayCare: true, extraFee: state.settings.extraCatFee ?? 100 };
       if (!r) return;
       showModal(`
         <div class="p-5 border-b border-borderwarm flex items-center justify-between">
@@ -1462,13 +1594,13 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">ชื่อห้อง</label>
-              <input id="erName" type="text" value="${r.name}" placeholder="เช่น VIP 3" class="w-full h-11 px-3 rounded-xl border border-borderwarm text-sm">
+              <input id="erName" type="text" value="${r.name}" placeholder="เช่น COZY 07" class="w-full h-11 px-3 rounded-xl border border-borderwarm text-sm">
             </div>
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">ประเภทห้อง</label>
               <select id="erType" class="w-full h-11 px-3 rounded-xl border border-borderwarm bg-white text-sm">
-                <option value="Standard" ${r.type === 'Standard' ? 'selected' : ''}>Standard</option>
-                <option value="Deluxe" ${r.type === 'Deluxe' ? 'selected' : ''}>Deluxe</option>
+                <option value="COZY" ${r.type === 'COZY' ? 'selected' : ''}>COZY</option>
+                <option value="PLUS" ${r.type === 'PLUS' ? 'selected' : ''}>PLUS</option>
                 <option value="VIP" ${r.type === 'VIP' ? 'selected' : ''}>VIP</option>
               </select>
             </div>
@@ -1483,10 +1615,14 @@
               <input id="erMax" type="number" min="1" value="${r.maxCats}" class="w-full h-11 px-3 rounded-xl border border-borderwarm text-sm font-semibold">
             </div>
             <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">เพิ่มตัวละ (฿)</label>
+              <label class="block text-xs font-medium text-stone-600 mb-1">เพิ่มตัวถัดไป (฿)</label>
               <input id="erExtra" type="number" min="0" value="${r.extraFee ?? state.settings.extraCatFee ?? 100}" class="w-full h-11 px-3 rounded-xl border border-borderwarm text-sm font-semibold">
             </div>
           </div>
+          <label class="flex items-center gap-2 text-xs text-stone-700 cursor-pointer pt-1">
+            <input id="erDayCare" type="checkbox" ${r.allowDayCare ? 'checked' : ''} class="w-4 h-4 accent-terra-500">
+            <span>เปิดให้บริการรายชั่วโมง (Day Care) สำหรับห้องนี้</span>
+          </label>
         </div>
         <div class="p-4 border-t border-borderwarm bg-bgcream flex gap-2">
           <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-stone-200/70 text-stone-700 font-display text-xs font-medium">ยกเลิก</button>
@@ -1502,15 +1638,16 @@
         name,
         type: document.getElementById('erType').value,
         price: Math.max(0, parseFloat(document.getElementById('erPrice').value || '350')),
-        maxCats: Math.max(1, parseInt(document.getElementById('erMax').value || '1', 10)),
-        extraFee: Math.max(0, parseFloat(document.getElementById('erExtra').value || '100'))
+        maxCats: Math.max(1, parseInt(document.getElementById('erMax').value || '2', 10)),
+        extraFee: Math.max(0, parseFloat(document.getElementById('erExtra').value || '100')),
+        allowDayCare: document.getElementById('erDayCare').checked
       };
 
       if (roomId) {
         const r = getRoomById(roomId);
         if (r) Object.assign(r, data);
       } else {
-        state.rooms.push({ id: 'r-' + Date.now(), ...data, manualCleaning: false });
+        state.rooms.push({ id: 'r-' + Date.now(), ...data, capacityText: `สูงสุด ${data.maxCats} ตัว`, manualCleaning: false });
       }
       saveState();
       closeModal();
@@ -1584,7 +1721,7 @@
       const checkOutDef = formatDateISO(dOut);
 
       const roomOpts = state.rooms.map(r =>
-        `<option value="${r.id}" ${prefill.roomId === r.id ? 'selected' : ''}>${r.name} (${r.price}฿/คืน • สูงสุด ${r.maxCats} ตัว)</option>`
+        `<option value="${r.id}" ${prefill.roomId === r.id ? 'selected' : ''}>${r.name} (${r.price}฿/คืน • ${r.allowDayCare ? 'รายวัน/Day Care' : 'เฉพาะรายวัน'})</option>`
       ).join('');
 
       showModal(`
@@ -1595,8 +1732,23 @@
         <div class="p-5 space-y-3.5 overflow-y-auto">
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">ห้องพัก</label>
-            <select id="bmRoom" class="w-full h-11 px-3 rounded-xl border border-borderwarm bg-white text-sm font-medium outline-none focus:ring-2 focus:ring-terra-500/40">${roomOpts}</select>
+            <select id="bmRoom" onchange="onBookingRoomChange()" class="w-full h-11 px-3 rounded-xl border border-borderwarm bg-white text-sm font-medium outline-none focus:ring-2 focus:ring-terra-500/40">${roomOpts}</select>
           </div>
+
+          <!-- Service Type Selector (Day Care enabled only for COZY) -->
+          <div id="bmServiceWrap" class="p-3 rounded-xl bg-warmbrown-50 border border-warmbrown-100 space-y-2">
+            <label class="block text-xs font-display font-semibold text-warmbrown-700">ประเภทบริการ</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white border border-borderwarm text-xs font-display font-semibold">
+                <input type="radio" name="bmService" value="OVERNIGHT" checked onchange="toggleBookingServiceFields()" class="accent-terra-500"> รายวัน (ค้างคืน)
+              </label>
+              <label id="bmDayCareRadioLabel" class="cursor-pointer flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white border border-borderwarm text-xs font-display font-semibold">
+                <input id="bmDayCareRadio" type="radio" name="bmService" value="DAYCARE" onchange="toggleBookingServiceFields()" class="accent-terra-500"> Day Care (รายชั่วโมง)
+              </label>
+            </div>
+            <p id="bmDayCareHint" class="text-[11px] text-stone-500 hidden">ห้อง PLUS และ VIP ให้บริการเฉพาะรายวันเท่านั้น</p>
+          </div>
+
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">ชื่อเจ้าของ *</label>
@@ -1607,6 +1759,7 @@
               <input id="bmContact" type="text" placeholder="081-xxx-xxxx" class="w-full h-11 px-3 rounded-xl border border-borderwarm text-sm">
             </div>
           </div>
+
           <div class="grid grid-cols-3 gap-3">
             <div class="col-span-2">
               <label class="block text-xs font-medium text-stone-600 mb-1">ชื่อน้องแมว *</label>
@@ -1617,16 +1770,35 @@
               <input id="bmCount" type="number" min="1" value="1" class="w-full h-11 px-3 rounded-xl border border-borderwarm text-sm text-center font-bold">
             </div>
           </div>
-          <div class="grid grid-cols-2 gap-3">
+
+          <!-- Overnight Dates -->
+          <div id="bmOvernightDates" class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">เช็กอิน</label>
+              <label class="block text-xs font-medium text-stone-600 mb-1">วันเช็กอิน</label>
               <input id="bmIn" type="date" value="${checkInDef}" class="w-full h-11 px-3 rounded-xl border border-borderwarm text-sm">
             </div>
             <div>
-              <label class="block text-xs font-medium text-stone-600 mb-1">เช็กเอาท์</label>
+              <label class="block text-xs font-medium text-stone-600 mb-1">วันเช็กเอาท์</label>
               <input id="bmOut" type="date" value="${checkOutDef}" class="w-full h-11 px-3 rounded-xl border border-borderwarm text-sm">
             </div>
           </div>
+
+          <!-- Day Care Time & Hours -->
+          <div id="bmDayCareFields" class="hidden grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">วันที่ฝาก</label>
+              <input id="bmDcDate" type="date" value="${checkInDef}" class="w-full h-11 px-2.5 rounded-xl border border-borderwarm text-xs">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">เวลาเข้า</label>
+              <input id="bmDcTimeIn" type="time" value="10:00" class="w-full h-11 px-2.5 rounded-xl border border-borderwarm text-xs">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">จำนวนชั่วโมง</label>
+              <input id="bmDcHours" type="number" min="0.5" step="0.5" value="2" class="w-full h-11 px-2.5 rounded-xl border border-borderwarm text-sm text-center font-bold">
+            </div>
+          </div>
+
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-stone-600 mb-1">เงินมัดจำที่จ่ายแล้ว (บาท)</label>
@@ -1640,6 +1812,7 @@
               </select>
             </div>
           </div>
+
           <div>
             <label class="block text-xs font-medium text-stone-600 mb-1">โน้ตอาหาร / ยา / พฤติกรรมพิเศษ</label>
             <textarea id="bmNotes" rows="2" placeholder="ระบุรายละเอียดที่ต้องดูแลเป็นพิเศษ..." class="w-full p-3 rounded-xl border border-borderwarm text-sm outline-none focus:ring-2 focus:ring-terra-500/40"></textarea>
@@ -1650,6 +1823,33 @@
           <button onclick="saveBooking()" class="flex-1 py-2.5 rounded-xl bg-terra-500 hover:bg-terra-600 text-white font-display text-sm font-semibold shadow-sm">บันทึกการจอง</button>
         </div>
       `);
+
+      onBookingRoomChange();
+    }
+
+    function onBookingRoomChange() {
+      const room = getRoomById(document.getElementById('bmRoom').value);
+      const dcRadio = document.getElementById('bmDayCareRadio');
+      const dcLabel = document.getElementById('bmDayCareRadioLabel');
+      const hint = document.getElementById('bmDayCareHint');
+      if (room && room.allowDayCare) {
+        dcRadio.disabled = false;
+        dcLabel.classList.remove('opacity-40', 'pointer-events-none');
+        hint.classList.add('hidden');
+      } else {
+        document.querySelector('input[name="bmService"][value="OVERNIGHT"]').checked = true;
+        dcRadio.disabled = true;
+        dcLabel.classList.add('opacity-40', 'pointer-events-none');
+        hint.classList.remove('hidden');
+      }
+      toggleBookingServiceFields();
+    }
+
+    function toggleBookingServiceFields() {
+      const val = document.querySelector('input[name="bmService"]:checked')?.value || 'OVERNIGHT';
+      const isDC = val === 'DAYCARE';
+      document.getElementById('bmOvernightDates').classList.toggle('hidden', isDC);
+      document.getElementById('bmDayCareFields').classList.toggle('hidden', !isDC);
     }
 
     function saveBooking() {
@@ -1657,22 +1857,36 @@
       const catNames = document.getElementById('bmCats').value.trim();
       if (!ownerName || !catNames) return showToast('กรุณากรอกชื่อเจ้าของและชื่อน้องแมว');
 
-      const checkIn = document.getElementById('bmIn').value;
-      const checkOut = document.getElementById('bmOut').value;
-      if (checkOut <= checkIn) return showToast('วันเช็กเอาท์ต้องหลังวันเช็กอิน');
-
       const roomId = document.getElementById('bmRoom').value;
+      const serviceType = document.querySelector('input[name="bmService"]:checked')?.value || 'OVERNIGHT';
       const status = document.getElementById('bmStatus').value;
+
+      let checkIn = document.getElementById('bmIn').value;
+      let checkOut = document.getElementById('bmOut').value;
+      let dayCareHours = 0;
+      let timeIn = '';
+
+      if (serviceType === 'DAYCARE') {
+        checkIn = document.getElementById('bmDcDate').value;
+        checkOut = checkIn;
+        timeIn = document.getElementById('bmDcTimeIn').value || '';
+        dayCareHours = Math.max(0.5, parseFloat(document.getElementById('bmDcHours').value || '2'));
+      } else {
+        if (checkOut <= checkIn) return showToast('วันเช็กเอาท์ต้องหลังวันเช็กอิน');
+      }
 
       state.bookings.unshift({
         id: 'bk-' + Date.now(),
         roomId,
+        serviceType,
         ownerName,
         contact: document.getElementById('bmContact').value.trim(),
         catNames,
         catCount: Math.max(1, parseInt(document.getElementById('bmCount').value || '1', 10)),
         checkIn,
         checkOut,
+        dayCareHours,
+        timeIn,
         deposit: Math.max(0, parseFloat(document.getElementById('bmDeposit').value || '0')),
         notes: document.getElementById('bmNotes').value.trim(),
         status,
@@ -1693,6 +1907,7 @@
       const b = state.bookings.find(x => x.id === bookingId);
       if (!b) return;
       const r = getRoomById(b.roomId);
+      const isDC = b.serviceType === 'DAYCARE';
       const nights = diffNights(b.checkIn, b.checkOut);
 
       let badge = `<span class="px-2.5 py-0.5 rounded-full text-xs font-display font-semibold bg-slateb-50 text-slateb-700 border border-slateb-100">จองล่วงหน้า</span>`;
@@ -1702,7 +1917,7 @@
 
       showModal(`
         <div class="p-5 border-b border-borderwarm flex items-center justify-between bg-bgcream/60">
-          <div class="flex items-center gap-2">${badge} <span class="font-display font-bold text-stone-800">${r ? r.name : 'ห้องพัก'}</span></div>
+          <div class="flex items-center gap-2 flex-wrap">${badge} <span class="px-2 py-0.5 rounded text-[10px] font-display font-semibold ${isDC ? 'bg-warmbrown-500 text-white' : 'bg-terra-100 text-terra-700'}">${isDC ? 'Day Care' : 'รายวัน'}</span> <span class="font-display font-bold text-warmbrown-700">${r ? r.name : 'ห้องพัก'}</span></div>
           <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-borderwarm/60 text-stone-500"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="p-5 space-y-3 text-sm overflow-y-auto">
@@ -1710,7 +1925,7 @@
             <p><strong>🐱 น้องแมว:</strong> ${b.catNames} (${b.catCount} ตัว)</p>
             <p><strong>👤 เจ้าของ:</strong> ${b.ownerName}</p>
             <p><strong>📞 ติดต่อ:</strong> ${b.contact || '-'}</p>
-            <p><strong>📅 เข้า–ออก:</strong> ${formatThaiDate(b.checkIn)} – ${formatThaiDate(b.checkOut)} (${nights} คืน)</p>
+            <p><strong>${isDC ? '⏰ วันที่ฝาก:' : '📅 เข้า–ออก:'}</strong> ${isDC ? `${formatThaiDate(b.checkIn)} • ${b.dayCareHours || 0} ชม. ${b.timeIn ? `(เริ่ม ${b.timeIn})` : ''}` : `${formatThaiDate(b.checkIn)} – ${formatThaiDate(b.checkOut)} (${nights} คืน)`}</p>
             <p><strong>💰 เงินมัดจำ:</strong> ${b.deposit.toLocaleString()} บาท</p>
           </div>
           ${b.notes ? `<div class="p-3.5 rounded-xl bg-mustard-50 border border-mustard-100 text-xs text-mustard-700 leading-relaxed"><strong>โน้ตอาหาร/ยา/พฤติกรรม:</strong><br>${b.notes}</div>` : ''}
@@ -1762,7 +1977,7 @@
       showToast('เปลี่ยนสถานะเป็นยกเลิกแล้ว');
     }
 
-    // ==================== MODAL: CHECKOUT & CALCULATOR ====================
+    // ==================== MODAL: CHECKOUT & CALCULATOR (NEW RULES) ====================
     let activeCheckoutId = null;
 
     function openCheckoutModal(bookingId) {
@@ -1772,28 +1987,43 @@
       if (!r) return;
 
       activeCheckoutId = bookingId;
+      const isDC = b.serviceType === 'DAYCARE';
       const nights = diffNights(b.checkIn, b.checkOut);
+      const hours = b.dayCareHours || 2;
 
       showModal(`
         <div class="p-5 border-b border-borderwarm flex items-center justify-between bg-bgcream">
           <div>
-            <h3 class="font-display font-bold text-lg text-stone-800">เช็กเอาท์ & คำนวณค่าที่พัก</h3>
-            <p class="text-xs text-stone-500">${r.name} • 🐱 ${b.catNames} (${b.catCount} ตัว)</p>
+            <div class="flex items-center gap-2">
+              <h3 class="font-display font-bold text-lg text-stone-800">เช็กเอาท์ & คำนวณค่าที่พัก</h3>
+              <span class="px-2 py-0.5 rounded text-[10px] font-display font-semibold ${isDC ? 'bg-warmbrown-500 text-white' : 'bg-terra-500 text-white'}">${isDC ? 'Day Care' : 'รายวัน'}</span>
+            </div>
+            <p class="text-xs text-stone-500 mt-0.5">${r.name} • 🐱 ${b.catNames} (${b.catCount} ตัว)</p>
           </div>
           <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-borderwarm/70 text-stone-500"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
         <div class="p-5 space-y-3.5 overflow-y-auto text-sm">
-          <div class="flex items-center justify-between bg-bgcream p-3 rounded-xl border border-borderwarm">
-            <span class="font-medium text-stone-700 text-xs sm:text-sm">จำนวนคืนที่เข้าพักจริง</span>
-            <input id="coNights" type="number" min="1" value="${nights}" oninput="recalcCheckout()" class="w-20 h-9 px-2 text-center font-display font-bold rounded-lg border border-borderwarm bg-white">
-          </div>
+          ${isDC ? `
+            <div class="flex items-center justify-between bg-warmbrown-50 p-3 rounded-xl border border-warmbrown-100">
+              <div>
+                <span class="font-display font-semibold text-warmbrown-700 text-xs sm:text-sm">จำนวนชั่วโมงฝากจริง</span>
+                <p class="text-[10px] text-stone-500">≤2 ชม.=150 | >2–4=200 | >4–6=250 | >6=350฿</p>
+              </div>
+              <input id="coHours" type="number" min="0.5" step="0.5" value="${hours}" oninput="recalcCheckout()" class="w-20 h-9 px-2 text-center font-display font-bold rounded-lg border border-warmbrown-200 bg-white">
+            </div>
+          ` : `
+            <div class="flex items-center justify-between bg-bgcream p-3 rounded-xl border border-borderwarm">
+              <span class="font-medium text-stone-700 text-xs sm:text-sm">จำนวนคืนที่เข้าพักจริง</span>
+              <input id="coNights" type="number" min="1" value="${nights}" oninput="recalcCheckout()" class="w-20 h-9 px-2 text-center font-display font-bold rounded-lg border border-borderwarm bg-white">
+            </div>
+          `}
 
           <div class="space-y-2 border border-borderwarm p-3.5 rounded-xl">
             <p class="text-xs font-display font-semibold text-stone-600">ค่าบริการเสริม (บาท)</p>
             <div class="flex items-center justify-between"><span class="text-xs text-stone-600">ค่าอาหารแมว</span><input id="coFood" type="number" min="0" value="0" oninput="recalcCheckout()" class="w-24 h-9 px-2 text-right rounded-lg border border-borderwarm text-sm"></div>
-            <div class="flex items-center justify-between"><span class="text-xs text-stone-600">ค่าทรายแมว</span><input id="coLitter" type="number" min="0" value="0" oninput="recalcCheckout()" class="w-24 h-9 px-2 text-right rounded-lg border border-borderwarm text-sm"></div>
-            <div class="flex items-center justify-between"><span class="text-xs text-stone-600">ค่ายา / ดูแลพิเศษ</span><input id="coSpecial" type="number" min="0" value="0" oninput="recalcCheckout()" class="w-24 h-9 px-2 text-right rounded-lg border border-borderwarm text-sm"></div>
+            <div class="flex items-center justify-between"><span class="text-xs text-stone-600">ค่าขนม / เสริม</span><input id="coLitter" type="number" min="0" value="0" oninput="recalcCheckout()" class="w-24 h-9 px-2 text-right rounded-lg border border-borderwarm text-sm"></div>
+            <div class="flex items-center justify-between"><span class="text-xs text-stone-600">บริการอื่น ๆ</span><input id="coSpecial" type="number" min="0" value="0" oninput="recalcCheckout()" class="w-24 h-9 px-2 text-right rounded-lg border border-borderwarm text-sm"></div>
           </div>
 
           <div class="flex items-center justify-between gap-2">
@@ -1825,11 +2055,24 @@
     function computeCheckout() {
       const b = state.bookings.find(x => x.id === activeCheckoutId);
       const r = getRoomById(b.roomId);
-      const nights = Math.max(1, parseInt(document.getElementById('coNights').value || '1', 10));
-      const roomTotal = r.price * nights;
-      const extraCatCount = Math.max(0, b.catCount - r.maxCats);
+      const isDC = b.serviceType === 'DAYCARE';
+      const extraCatCount = Math.max(0, b.catCount - 1); // คิดเพิ่มจากตัวแรกเสมอ
       const feePerExtra = r.extraFee ?? state.settings.extraCatFee ?? 100;
-      const extraCatTotal = extraCatCount * feePerExtra * nights;
+
+      let nights = 0, hours = 0, roomTotal = 0, extraCatTotal = 0, baseRateLabel = '';
+
+      if (isDC) {
+        hours = Math.max(0.5, parseFloat(document.getElementById('coHours').value || '2'));
+        const rate = getDayCareRate(hours);
+        baseRateLabel = rate.label;
+        roomTotal = rate.price;
+        extraCatTotal = extraCatCount * feePerExtra;
+      } else {
+        nights = Math.max(1, parseInt(document.getElementById('coNights').value || '1', 10));
+        baseRateLabel = `ค่าห้องรายวัน (${r.price.toLocaleString()}฿ × ${nights} คืน)`;
+        roomTotal = r.price * nights;
+        extraCatTotal = extraCatCount * feePerExtra * nights;
+      }
 
       const foodFee = Math.max(0, parseFloat(document.getElementById('coFood').value || '0'));
       const litterFee = Math.max(0, parseFloat(document.getElementById('coLitter').value || '0'));
@@ -1844,14 +2087,14 @@
       const grandTotal = Math.max(0, subtotal - discountAmount);
       const balancePaid = Math.max(0, grandTotal - b.deposit);
 
-      return { b, r, nights, roomTotal, extraCatCount, feePerExtra, extraCatTotal, foodFee, litterFee, specialFee, addonsTotal, discountAmount, grandTotal, balancePaid };
+      return { b, r, isDC, nights, hours, baseRateLabel, roomTotal, extraCatCount, feePerExtra, extraCatTotal, foodFee, litterFee, specialFee, addonsTotal, discountAmount, grandTotal, balancePaid };
     }
 
     function recalcCheckout() {
       const c = computeCheckout();
       document.getElementById('coSummaryBox').innerHTML = `
-        <div class="flex justify-between"><span>ค่าห้อง (${c.r.price.toLocaleString()}฿ × ${c.nights} คืน)</span><span>${c.roomTotal.toLocaleString()} ฿</span></div>
-        ${c.extraCatTotal > 0 ? `<div class="flex justify-between text-mustard-700"><span>เพิ่มแมว ${c.extraCatCount} ตัว (${c.feePerExtra}฿ × ${c.nights} คืน)</span><span>+${c.extraCatTotal.toLocaleString()} ฿</span></div>` : ''}
+        <div class="flex justify-between"><span>${c.baseRateLabel}</span><span>${c.roomTotal.toLocaleString()} ฿</span></div>
+        ${c.extraCatTotal > 0 ? `<div class="flex justify-between text-mustard-700"><span>ตัวถัดไป ${c.extraCatCount} ตัว (${c.feePerExtra}฿${c.isDC ? '' : ` × ${c.nights} คืน`})</span><span>+${c.extraCatTotal.toLocaleString()} ฿</span></div>` : ''}
         ${c.addonsTotal > 0 ? `<div class="flex justify-between"><span>บริการเสริมรวม</span><span>+${c.addonsTotal.toLocaleString()} ฿</span></div>` : ''}
         ${c.discountAmount > 0 ? `<div class="flex justify-between text-sage-700"><span>ส่วนลด</span><span>-${c.discountAmount.toLocaleString()} ฿</span></div>` : ''}
         <div class="flex justify-between font-bold text-stone-800 pt-1.5 border-t border-sage-200"><span>ยอดรวมสุทธิ</span><span>${c.grandTotal.toLocaleString()} ฿</span></div>
@@ -1861,20 +2104,24 @@
     }
 
     function buildReceiptText(b, c, roomName) {
+      const isDC = (c.serviceType || b.serviceType) === 'DAYCARE';
       const lines = [
         `🐾 ใบสรุปยอด - ${state.settings.hotelName}`,
+        `LINE: ${state.settings.lineId || '@goodmoodcat'} | โทร: ${state.settings.phone || '082-2355667'}`,
         `━━━━━━━━━━━━━━━━━━`,
-        `ห้องพัก: ${roomName}`,
+        `ห้องพัก: ${roomName} (${isDC ? 'Day Care' : 'รายวัน'})`,
         `น้องแมว: ${b.catNames} (${b.catCount} ตัว)`,
         `เจ้าของ: ${b.ownerName}`,
-        `เข้าพัก: ${formatThaiDate(b.checkIn)} – ${formatThaiDate(b.checkOut)} (${c.nights} คืน)`,
+        isDC
+          ? `วันที่ฝาก: ${formatThaiDate(b.checkIn)} (${c.hours} ชม.)`
+          : `เข้าพัก: ${formatThaiDate(b.checkIn)} – ${formatThaiDate(b.checkOut)} (${c.nights} คืน)`,
         `━━━━━━━━━━━━━━━━━━`,
-        `• ค่าห้องพัก: ${c.roomTotal.toLocaleString()} บาท`,
+        `• ${c.baseRateLabel || (isDC ? 'ค่าบริการ Day Care' : 'ค่าห้องพักรายวัน')}: ${c.roomTotal.toLocaleString()} บาท`,
       ];
-      if (c.extraCatTotal > 0) lines.push(`• ค่าเพิ่มจำนวนแมว: ${c.extraCatTotal.toLocaleString()} บาท`);
-      if (c.foodFee > 0) lines.push(`• ค่าอาหารแมว: ${c.foodFee.toLocaleString()} บาท`);
-      if (c.litterFee > 0) lines.push(`• ค่าทรายแมว: ${c.litterFee.toLocaleString()} บาท`);
-      if (c.specialFee > 0) lines.push(`• ค่ายา/ดูแลพิเศษ: ${c.specialFee.toLocaleString()} บาท`);
+      if (c.extraCatTotal > 0) lines.push(`• ตัวถัดไป (${c.extraCatCount} ตัว): +${c.extraCatTotal.toLocaleString()} บาท`);
+      if (c.foodFee > 0) lines.push(`• ค่าอาหารแมว: +${c.foodFee.toLocaleString()} บาท`);
+      if (c.litterFee > 0) lines.push(`• ค่าขนม/เสริม: +${c.litterFee.toLocaleString()} บาท`);
+      if (c.specialFee > 0) lines.push(`• บริการอื่น ๆ: +${c.specialFee.toLocaleString()} บาท`);
       if (c.discountAmount > 0) lines.push(`• ส่วนลด: -${c.discountAmount.toLocaleString()} บาท`);
       lines.push(`━━━━━━━━━━━━━━━━━━`);
       lines.push(`ยอดรวมสุทธิ: ${c.grandTotal.toLocaleString()} บาท`);
@@ -1884,7 +2131,8 @@
         lines.push(`━━━━━━━━━━━━━━━━━━`);
         lines.push(`ช่องทางชำระเงิน:\n${state.settings.paymentInfo}`);
       }
-      lines.push(`\nขอบคุณที่ไว้วางใจให้เราดูแลน้องแมวนะคะ 💕`);
+      lines.push(`\nฟรีทุกห้อง: แอร์, ทรายแมว, กล้อง CCTV 24 ชม. และบริการป้อนยา`);
+      lines.push(`ขอบคุณที่ไว้วางใจให้เราดูแลน้องแมวนะคะ 💕`);
       return lines.join('\n');
     }
 
@@ -1904,8 +2152,11 @@
       const c = computeCheckout();
       c.b.status = 'COMPLETED';
       c.b.checkoutData = {
+        serviceType: c.isDC ? 'DAYCARE' : 'OVERNIGHT',
         date: getTodayISO(0),
         nights: c.nights,
+        hours: c.hours,
+        baseRateLabel: c.baseRateLabel,
         roomTotal: c.roomTotal,
         extraCatCount: c.extraCatCount,
         extraCatTotal: c.extraCatTotal,
