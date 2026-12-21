@@ -16,6 +16,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Firebase JS Compat SDK v10.12.2 -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
     tailwind.config = {
@@ -50,12 +53,10 @@
     .safe-pb { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
     .safe-pt { padding-top: max(0.75rem, env(safe-area-inset-top)); }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #FAF7F2; }
     ::-webkit-scrollbar-thumb { background: #D7CEC2; border-radius: 9999px; }
 
-    /* Thai Desk Calendar Ring Binder */
     .desk-cal-shadow {
       box-shadow: 0 10px 25px -5px rgba(92, 68, 50, 0.12), 0 4px 10px -2px rgba(92, 68, 50, 0.06);
     }
@@ -81,7 +82,7 @@
   <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-surface border-r border-borderwarm z-30">
     <div class="p-5 border-b border-borderwarm">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-terra-500 text-white flex items-center justify-center shadow-sm font-display font-bold text-xl">
+        <div class="w-11 h-11 rounded-2xl bg-terra-500 text-white flex items-center justify-center shadow-sm">
           <i data-lucide="cat" class="w-6 h-6"></i>
         </div>
         <div class="min-w-0">
@@ -89,13 +90,13 @@
           <p class="text-[11px] text-stone-500 truncate">LINE: <span id="sidebarLine">@goodmoodcat</span></p>
         </div>
       </div>
-      <div class="mt-3 px-2.5 py-1.5 rounded-lg bg-bgcream border border-borderwarm text-[11px] text-stone-600 flex items-center justify-between">
-        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>Offline-First</span>
-        <span id="syncStatusBadge" class="font-medium text-stone-500">ในเครื่อง</span>
+      <div class="mt-3 px-2.5 py-1.5 rounded-lg bg-bgcream border border-borderwarm text-[11px] flex items-center justify-between gap-2">
+        <span class="flex items-center gap-1.5 text-stone-600"><span id="syncDotDesktop" class="w-2 h-2 rounded-full bg-stone-400"></span>สถานะข้อมูล</span>
+        <span id="syncStatusDesktop" class="font-semibold text-stone-600 truncate">Offline / Local</span>
       </div>
     </div>
 
-    <nav class="flex-1 p-3 space-y-1.5" id="desktopNav">
+    <nav class="flex-1 p-3 space-y-1.5">
       <button type="button" onclick="switchTab('rooms')" data-tab="rooms" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition">
         <i data-lucide="layout-grid" class="w-5 h-5"></i> ผังห้องพัก (12)
       </button>
@@ -130,7 +131,10 @@
         </div>
         <div class="min-w-0">
           <h1 id="mobileHotelName" class="font-display font-bold text-sm text-stone-800 truncate">Good Mood Cat Hotel</h1>
-          <p class="text-[11px] text-stone-500 truncate">@goodmoodcat • 082-2355667</p>
+          <p class="text-[10px] text-stone-500 flex items-center gap-1.5 truncate">
+            <span id="syncDotMobile" class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>
+            <span id="syncStatusMobile">Offline / Local</span>
+          </p>
         </div>
       </div>
       <button type="button" onclick="openBookingModal()" class="shrink-0 px-3 py-2 rounded-xl bg-terra-500 text-white font-display font-semibold text-xs flex items-center gap-1 shadow-sm">
@@ -177,7 +181,7 @@
             <input id="roomSearch" type="text" oninput="renderRoomsTab()" placeholder="ค้นหาชื่อห้อง, ชื่อน้องแมว, ชื่อเจ้าของ..."
               class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface border border-borderwarm text-sm focus:outline-none focus:ring-2 focus:ring-terra-500/40">
           </div>
-          <div class="flex gap-2 overflow-x-auto pb-1" id="roomFilterChips">
+          <div class="flex gap-2 overflow-x-auto pb-1">
             <button type="button" onclick="setRoomFilter('ALL')" data-filter="ALL" class="filter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition">ทั้งหมด</button>
             <button type="button" onclick="setRoomFilter('AVAILABLE')" data-filter="AVAILABLE" class="filter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition">ว่าง</button>
             <button type="button" onclick="setRoomFilter('CHECKED_IN')" data-filter="CHECKED_IN" class="filter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition">กำลังเข้าพัก</button>
@@ -203,7 +207,6 @@
           </div>
         </div>
 
-        <!-- Month Navigation -->
         <div class="flex items-center justify-between bg-surface rounded-2xl border border-borderwarm p-3">
           <button type="button" onclick="changeCalMonth(-1)" class="p-2 rounded-xl hover:bg-bgcream text-stone-600 transition"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
           <div class="text-center">
@@ -216,19 +219,15 @@
           </div>
         </div>
 
-        <!-- Legend -->
         <div class="flex flex-wrap items-center gap-3 text-[11px] text-stone-600 px-1">
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-terra-500"></span>กำลังเข้าพัก</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slateb-500"></span>จองล่วงหน้า</span>
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-warmbrown-500"></span>Day Care</span>
-          <span class="flex items-center gap-1.5"><span class="text-amber-600">🪷</span>วันพระ</span>
+          <span class="flex items-center gap-1.5"><span>🪷</span>วันพระ</span>
           <span class="flex items-center gap-1.5"><span class="text-red-600 font-bold">●</span>วันหยุดนักขัตฤกษ์ / อาทิตย์</span>
         </div>
 
-        <!-- Desk Calendar View -->
         <div id="deskCalendarContainer"></div>
-
-        <!-- Matrix View -->
         <div id="matrixCalendarContainer" class="hidden"></div>
       </section>
 
@@ -246,7 +245,7 @@
 
         <div id="revenueSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
 
-        <div class="flex gap-2 overflow-x-auto pb-1" id="bookingFilterChips">
+        <div class="flex gap-2 overflow-x-auto pb-1">
           <button type="button" onclick="setBookingFilter('ALL')" data-bfilter="ALL" class="bfilter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition">ทั้งหมด</button>
           <button type="button" onclick="setBookingFilter('RESERVED')" data-bfilter="RESERVED" class="bfilter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition">จองแล้ว</button>
           <button type="button" onclick="setBookingFilter('CHECKED_IN')" data-bfilter="CHECKED_IN" class="bfilter-chip shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition">กำลังเข้าพัก</button>
@@ -260,14 +259,36 @@
       <section id="tab-settings" class="tab-panel hidden space-y-5">
         <div>
           <h2 class="font-display font-bold text-xl sm:text-2xl text-stone-800">ตั้งค่า & ซิงก์ข้อมูล</h2>
-          <p class="text-xs sm:text-sm text-stone-500">แก้ไขข้อมูลร้าน สำรองข้อมูลเป็นไฟล์ JSON หรือเชื่อมต่อ Firebase สำหรับซิงก์ข้ามเครื่อง</p>
+          <p class="text-xs sm:text-sm text-stone-500">เชื่อมต่อ Firebase Firestore สำหรับซิงก์ข้ามเครื่องแบบ Real-time (Offline-First) หรือสำรองข้อมูล JSON</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Firebase Firestore Sync -->
+          <div class="bg-surface rounded-2xl border border-borderwarm p-5 space-y-3.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-display font-bold text-base text-stone-800 flex items-center gap-2">
+                <i data-lucide="cloud" class="w-4 h-4 text-terra-500"></i> เชื่อมต่อ Firebase Firestore
+              </h3>
+              <span id="syncStatusSettings" class="text-[11px] px-2.5 py-1 rounded-full bg-bgcream border border-borderwarm font-semibold text-stone-600">Offline / Local</span>
+            </div>
+            <p class="text-xs text-stone-500 leading-relaxed">
+              วาง JSON Config ของ Firebase ด้านล่าง แล้วกดบันทึก ระบบจะซิงก์ข้อมูลทั้งหมดลง Collection <code class="bg-bgcream px-1 rounded">goodMoodHotel</code> เอกสาร <code class="bg-bgcream px-1 rounded">appState</code> แบบ Real-time และทำงานได้แม้ไม่มีเน็ต
+            </p>
+            <textarea id="setFirebaseConfig" rows="6" class="w-full p-3 rounded-xl border border-borderwarm bg-bgcream/40 font-mono text-xs" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="saveAndConnectFirebase()" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-terra-500 hover:bg-terra-600 text-white font-display font-semibold text-xs transition">
+                บันทึก & เชื่อมต่อ Firebase
+              </button>
+              <button type="button" onclick="forceSyncToCloud()" class="py-2.5 px-4 rounded-xl bg-slateb-500 hover:bg-slateb-600 text-white font-display font-semibold text-xs transition flex items-center gap-1.5">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Force Sync
+              </button>
+            </div>
+          </div>
+
           <!-- Shop Info -->
           <div class="bg-surface rounded-2xl border border-borderwarm p-5 space-y-4">
             <h3 class="font-display font-bold text-base text-stone-800 flex items-center gap-2">
-              <i data-lucide="store" class="w-4 h-4 text-terra-500"></i> ข้อมูลโรงแรมแมว & การชำระเงิน
+              <i data-lucide="store" class="w-4 h-4 text-sage-500"></i> ข้อมูลโรงแรมแมว & การชำระเงิน
             </h3>
             <div class="space-y-3 text-sm">
               <div>
@@ -288,14 +309,14 @@
                 <label class="block text-xs font-medium text-stone-600 mb-1">ช่องทางชำระเงิน (แสดงท้ายใบสรุปยอด LINE)</label>
                 <textarea id="setPaymentInfo" rows="2" class="w-full p-3 rounded-xl border border-borderwarm bg-bgcream/40" placeholder="เช่น พร้อมเพย์ 082-2355667 ชื่อบัญชี..."></textarea>
               </div>
-              <button type="button" onclick="saveShopSettings()" class="w-full py-2.5 rounded-xl bg-terra-500 hover:bg-terra-600 text-white font-display font-semibold text-sm transition">บันทึกข้อมูลร้าน</button>
+              <button type="button" onclick="saveShopSettings()" class="w-full py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-display font-semibold text-sm transition">บันทึกข้อมูลร้าน</button>
             </div>
           </div>
 
           <!-- Room Rates Overview -->
           <div class="bg-surface rounded-2xl border border-borderwarm p-5 space-y-3">
             <h3 class="font-display font-bold text-base text-stone-800 flex items-center gap-2">
-              <i data-lucide="badge-percent" class="w-4 h-4 text-slateb-500"></i> อัตราค่าบริการ (สรุป)
+              <i data-lucide="badge-percent" class="w-4 h-4 text-mustard-500"></i> อัตราค่าบริการ (สรุป)
             </h3>
             <div class="text-xs text-stone-600 space-y-2.5 leading-relaxed">
               <div class="p-3 rounded-xl bg-bgcream border border-borderwarm">
@@ -318,10 +339,10 @@
           <!-- Backup & Reset -->
           <div class="bg-surface rounded-2xl border border-borderwarm p-5 space-y-4">
             <h3 class="font-display font-bold text-base text-stone-800 flex items-center gap-2">
-              <i data-lucide="database" class="w-4 h-4 text-sage-500"></i> สำรองและย้ายข้อมูล (Offline JSON)
+              <i data-lucide="database" class="w-4 h-4 text-slateb-500"></i> สำรองและย้ายข้อมูล (Offline JSON)
             </h3>
             <p class="text-xs text-stone-500 leading-relaxed">
-              ข้อมูลทั้งหมดถูกบันทึกอัตโนมัติลงในเครื่องนี้ (<code class="bg-bgcream px-1 rounded">localStorage</code>) คุณสามารถดาวน์โหลดเป็นไฟล์ JSON เพื่อสำรองหรือนำไปเปิดในเครื่องอื่นได้
+              ข้อมูลถูกเก็บสำรองในเครื่อง (<code class="bg-bgcream px-1 rounded">localStorage</code>) อัตโนมัติ สามารถดาวน์โหลด JSON หรือกู้คืนได้ทุกเมื่อ
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button type="button" onclick="exportDataJSON()" class="py-2.5 px-4 rounded-xl bg-sage-500 hover:bg-sage-600 text-white font-display font-semibold text-xs flex items-center justify-center gap-2 transition">
@@ -337,19 +358,6 @@
                 รีเซ็ตกลับเป็นข้อมูลตัวอย่าง (Mock Data ธ.ค. 2026)
               </button>
             </div>
-          </div>
-
-          <!-- Firebase Config -->
-          <div class="bg-surface rounded-2xl border border-borderwarm p-5 space-y-3">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="font-display font-bold text-base text-stone-800 flex items-center gap-2">
-                <i data-lucide="cloud" class="w-4 h-4 text-mustard-500"></i> Firebase Config (ไม่บังคับ)
-              </h3>
-              <span class="text-[11px] px-2.5 py-1 rounded-full bg-bgcream border border-borderwarm text-stone-600">Offline-First</span>
-            </div>
-            <p class="text-xs text-stone-500">วาง JSON ของ Firebase Config ด้านล่างเพื่อเตรียมซิงก์ระหว่าง iPad และ iPhone (หากเว้นว่าง แอปจะทำงานแบบ Offline ในเครื่อง 100%)</p>
-            <textarea id="setFirebaseConfig" rows="4" class="w-full p-3 rounded-xl border border-borderwarm bg-bgcream/40 font-mono text-xs" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
-            <button type="button" onclick="saveFirebaseConfig()" class="px-5 py-2 rounded-xl bg-mustard-500 hover:bg-mustard-600 text-white font-display font-semibold text-xs transition">บันทึก Firebase Config</button>
           </div>
         </div>
       </section>
@@ -388,7 +396,10 @@
 
   <script>
     // ==================== CONSTANTS & THAI CALENDAR DATA ====================
-    const STORAGE_KEY = 'goodmood_cat_hotel_v4';
+    const STORAGE_KEY = 'goodmood_cat_hotel_v5';
+    const FB_CONFIG_KEY = 'goodmood_firebase_config_v5';
+    const FIRESTORE_COLLECTION = 'goodMoodHotel';
+    const FIRESTORE_DOC = 'appState';
 
     const DEFAULT_ROOMS = [
       { id: 'c1', name: 'COZY 01', type: 'COZY', size: '100×70×100 ซม.', capacity: '1–2 ตัว', maxCats: 2, price: 350, extraFee: 100, allowDayCare: true, manualCleaning: false },
@@ -410,19 +421,16 @@
     const THAI_DAYS_SHORT = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
 
     const THAI_HOLIDAYS = {
-      // 2025 (2568)
       '2025-01-01': 'วันขึ้นปีใหม่', '2025-02-12': 'วันมาฆบูชา', '2025-04-06': 'วันจักรี', '2025-04-07': 'ชดเชยวันจักรี',
       '2025-04-13': 'วันสงกรานต์', '2025-04-14': 'วันสงกรานต์', '2025-04-15': 'วันสงกรานต์', '2025-04-16': 'ชดเชยวันสงกรานต์',
       '2025-05-01': 'วันแรงงาน', '2025-05-04': 'วันฉัตรมงคล', '2025-05-11': 'วันวิสาขบูชา', '2025-06-03': 'วันเฉลิมฯ พระราชินี',
       '2025-07-10': 'วันอาสาฬหบูชา', '2025-07-11': 'วันเข้าพรรษา', '2025-07-28': 'วันเฉลิมฯ ร.10', '2025-08-12': 'วันแม่แห่งชาติ',
       '2025-10-13': 'วันนวมินทรมหาราช', '2025-10-23': 'วันปิยมหาราช', '2025-12-05': 'วันพ่อแห่งชาติ', '2025-12-10': 'วันรัฐธรรมนูญ', '2025-12-31': 'วันสิ้นปี',
-      // 2026 (2569)
       '2026-01-01': 'วันขึ้นปีใหม่', '2026-01-02': 'หยุดพิเศษปีใหม่', '2026-03-03': 'วันมาฆบูชา', '2026-04-06': 'วันจักรี',
       '2026-04-13': 'วันสงกรานต์', '2026-04-14': 'วันสงกรานต์', '2026-04-15': 'วันสงกรานต์', '2026-05-01': 'วันแรงงาน',
       '2026-05-04': 'วันฉัตรมงคล', '2026-05-31': 'วันวิสาขบูชา', '2026-06-01': 'ชดเชยวิสาขบูชา', '2026-06-03': 'วันเฉลิมฯ พระราชินี',
       '2026-07-28': 'วันเฉลิมฯ ร.10', '2026-07-29': 'วันอาสาฬหบูชา', '2026-07-30': 'วันเข้าพรรษา', '2026-08-12': 'วันแม่แห่งชาติ',
       '2026-10-13': 'วันนวมินทรมหาราช', '2026-10-23': 'วันปิยมหาราช', '2026-12-05': 'วันพ่อแห่งชาติ', '2026-12-07': 'ชดเชยวันพ่อ', '2026-12-10': 'วันรัฐธรรมนูญ', '2026-12-31': 'วันสิ้นปี',
-      // 2027 (2570)
       '2027-01-01': 'วันขึ้นปีใหม่', '2027-02-21': 'วันมาฆบูชา', '2027-04-06': 'วันจักรี',
       '2027-04-13': 'วันสงกรานต์', '2027-04-14': 'วันสงกรานต์', '2027-04-15': 'วันสงกรานต์', '2027-05-01': 'วันแรงงาน',
       '2027-05-04': 'วันฉัตรมงคล', '2027-05-20': 'วันวิสาขบูชา', '2027-06-03': 'วันเฉลิมฯ พระราชินี',
@@ -436,14 +444,18 @@
       '2027-01-07': 'แรม 14 ค่ำ', '2027-01-15': 'ขึ้น 8 ค่ำ', '2027-01-22': 'ขึ้น 15 ค่ำ', '2027-01-30': 'แรม 8 ค่ำ'
     };
 
-    // ==================== STATE MANAGEMENT ====================
+    // ==================== GLOBAL STATE & FIREBASE ====================
     let state = null;
+    let db = null;
+    let fbUnsub = null;
+    let isRemoteUpdate = false;
+
     let currentTab = 'rooms';
     let roomFilter = 'ALL';
     let bookingFilter = 'ALL';
     let calView = 'desk';
     let calYear = 2026;
-    let calMonth = 11; // ธ.ค. 2026
+    let calMonth = 11; // ธันวาคม 2026
     let activeCheckoutId = null;
 
     function getDefaultState() {
@@ -452,8 +464,7 @@
           hotelName: 'Good Mood Cat Hotel',
           lineId: '@goodmoodcat',
           phone: '082-2355667',
-          paymentInfo: 'พร้อมเพย์ 082-2355667 (Good Mood Cat Hotel)',
-          firebaseConfig: ''
+          paymentInfo: 'พร้อมเพย์ 082-2355667 (Good Mood Cat Hotel)'
         },
         rooms: JSON.parse(JSON.stringify(DEFAULT_ROOMS)),
         bookings: [
@@ -471,7 +482,7 @@
             checkOutTime: '14:00',
             dayCareHours: 0,
             deposit: 450,
-            notes: 'เคส Late Check-out เกิน 2 ชม. (12:00 → 14:00 = 900 + 250 = 1,150฿)',
+            notes: 'เคสทดสอบ Late Check-out เกิน 2 ชม. (12:00 → 14:00 = 900 + 250 = 1,150฿)',
             status: 'CHECKED_IN',
             checkoutData: null,
             createdAt: '2026-12-20T05:00:00Z'
@@ -484,8 +495,8 @@
             contact: '089-8765432',
             catNames: 'โมจิ',
             catCount: 1,
-            checkIn: '2026-12-20',
-            checkOut: '2026-12-20',
+            checkIn: '2026-12-21',
+            checkOut: '2026-12-21',
             checkInTime: '10:00',
             checkOutTime: '13:00',
             dayCareHours: 3,
@@ -493,7 +504,7 @@
             notes: 'ฝาก Day Care 3 ชม. (200฿)',
             status: 'CHECKED_IN',
             checkoutData: null,
-            createdAt: '2026-12-20T03:00:00Z'
+            createdAt: '2026-12-21T03:00:00Z'
           },
           {
             id: 'bk-plus1-res',
@@ -503,8 +514,8 @@
             contact: '086-5554321',
             catNames: 'ลัคกี้, มอมแมม',
             catCount: 2,
-            checkIn: '2026-12-21',
-            checkOut: '2026-12-23',
+            checkIn: '2026-12-22',
+            checkOut: '2026-12-24',
             checkInTime: '10:00',
             checkOutTime: '10:00',
             dayCareHours: 0,
@@ -514,11 +525,26 @@
             checkoutData: null,
             createdAt: '2026-12-18T10:00:00Z'
           }
-        ]
+        ],
+        updatedAt: Date.now()
       };
     }
 
-    function loadState() {
+    function setSyncBadge(status, colorClass) {
+      const desktopText = document.getElementById('syncStatusDesktop');
+      const mobileText = document.getElementById('syncStatusMobile');
+      const settingsText = document.getElementById('syncStatusSettings');
+      const dotD = document.getElementById('syncDotDesktop');
+      const dotM = document.getElementById('syncDotMobile');
+
+      if (desktopText) desktopText.textContent = status;
+      if (mobileText) mobileText.textContent = status;
+      if (settingsText) settingsText.textContent = status;
+      if (dotD) dotD.className = `w-2 h-2 rounded-full ${colorClass}`;
+      if (dotM) dotM.className = `w-1.5 h-1.5 rounded-full ${colorClass}`;
+    }
+
+    function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -532,15 +558,108 @@
         console.warn('localStorage load error:', e);
       }
       state = getDefaultState();
-      saveState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function saveState() {
+      state.updatedAt = Date.now();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        showToast('บันทึกข้อมูลไม่สำเร็จ (พื้นที่เครื่องเต็ม)');
+        showToast('บันทึกข้อมูลลงเครื่องไม่สำเร็จ');
       }
+      if (db && !isRemoteUpdate) {
+        pushStateToCloud();
+      }
+    }
+
+    function pushStateToCloud() {
+      if (!db) return;
+      setSyncBadge('Syncing...', 'bg-mustard-500 animate-pulse');
+      db.collection(FIRESTORE_COLLECTION).doc(FIRESTORE_DOC)
+        .set(state, { merge: true })
+        .then(() => {
+          setSyncBadge('Synced / Online', 'bg-sage-500');
+        })
+        .catch(err => {
+          console.warn('Firestore write error:', err);
+          setSyncBadge('Offline / Local', 'bg-terra-500');
+        });
+    }
+
+    function forceSyncToCloud() {
+      if (!db) return showToast('กรุณาบันทึก & เชื่อมต่อ Firebase Config ก่อน');
+      pushStateToCloud();
+      showToast('กำลังซิงก์ข้อมูลขึ้น Cloud...');
+    }
+
+    function initFirebaseFromConfig(rawConfig) {
+      if (!rawConfig || typeof firebase === 'undefined') {
+        setSyncBadge('Offline / Local', 'bg-stone-400');
+        return false;
+      }
+      try {
+        const config = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+        if (!config.projectId || !config.apiKey) throw new Error('Config ไม่สมบูรณ์');
+
+        if (fbUnsub) { fbUnsub(); fbUnsub = null; }
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(config);
+        db = firebase.firestore(app);
+
+        db.enablePersistence({ synchronizeTabs: true }).catch(err => {
+          console.warn('Persistence notice:', err.code);
+        });
+
+        setSyncBadge('Syncing...', 'bg-mustard-500 animate-pulse');
+
+        fbUnsub = db.collection(FIRESTORE_COLLECTION).doc(FIRESTORE_DOC)
+          .onSnapshot(doc => {
+            if (doc.exists) {
+              const cloudData = doc.data();
+              if (cloudData && Array.isArray(cloudData.rooms) && Array.isArray(cloudData.bookings)) {
+                isRemoteUpdate = true;
+                state = cloudData;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                syncHeaderLabels();
+                rerenderActiveTab();
+                isRemoteUpdate = false;
+              }
+            } else {
+              // Doc doesn't exist yet -> seed cloud from local
+              pushStateToCloud();
+            }
+            setSyncBadge(navigator.onLine ? 'Synced / Online' : 'Offline / Local', navigator.onLine ? 'bg-sage-500' : 'bg-stone-400');
+          }, err => {
+            console.warn('Snapshot error:', err);
+            setSyncBadge('Offline / Local', 'bg-terra-500');
+          });
+
+        return true;
+      } catch (e) {
+        console.warn('Firebase init error:', e);
+        setSyncBadge('Offline / Local', 'bg-terra-500');
+        return false;
+      }
+    }
+
+    function saveAndConnectFirebase() {
+      const raw = document.getElementById('setFirebaseConfig').value.trim();
+      if (!raw) {
+        localStorage.removeItem(FB_CONFIG_KEY);
+        if (fbUnsub) { fbUnsub(); fbUnsub = null; }
+        db = null;
+        setSyncBadge('Offline / Local', 'bg-stone-400');
+        return showToast('ล้าง Firebase Config แล้ว (ใช้งานโหมด Offline)');
+      }
+      try {
+        JSON.parse(raw);
+      } catch (e) {
+        return showToast('รูปแบบ JSON ไม่ถูกต้อง กรุณาตรวจสอบเครื่องหมาย { } และ " "');
+      }
+      localStorage.setItem(FB_CONFIG_KEY, raw);
+      const ok = initFirebaseFromConfig(raw);
+      if (ok) showToast('บันทึก & เชื่อมต่อ Firebase สำเร็จ!');
+      else showToast('ไม่สามารถเชื่อมต่อ Firebase ได้ โปรดตรวจสอบ Config');
     }
 
     // ==================== HELPER FUNCTIONS ====================
@@ -654,6 +773,7 @@
         grandTotal: baseTotal + extraCatTotal + lateFee
       };
     }
+
     function showToast(msg) {
       const box = document.getElementById('toastBox');
       document.getElementById('toastMsg').textContent = msg;
@@ -661,6 +781,7 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
     }
+
     function copyToClipboard(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -678,6 +799,14 @@
     }
 
     // ==================== NAVIGATION ====================
+    function rerenderActiveTab() {
+      if (currentTab === 'rooms') renderRoomsTab();
+      if (currentTab === 'calendar') renderCalendarTab();
+      if (currentTab === 'bookings') renderBookingsTab();
+      if (currentTab === 'settings') renderSettingsTab();
+      lucide.createIcons();
+    }
+
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
@@ -696,15 +825,10 @@
           isAct ? 'text-terra-600 font-semibold' : 'text-stone-500'
         }`;
       });
-
-      if (tab === 'rooms') renderRoomsTab();
-      if (tab === 'calendar') renderCalendarTab();
-      if (tab === 'bookings') renderBookingsTab();
-      if (tab === 'settings') renderSettingsTab();
-      lucide.createIcons();
+      rerenderActiveTab();
     }
 
-    // ==================== RENDER: ROOMS TAB ====================
+    // ==================== TAB 1: ROOMS ====================
     function setRoomFilter(f) {
       roomFilter = f;
       renderRoomsTab();
@@ -804,7 +928,6 @@
       const isDC = bk && bk.serviceType === 'DAYCARE';
       const nights = bk && !isDC ? diffNights(bk.checkIn, bk.checkOut) : 0;
 
-      // คลิกที่การ์ดห้อง: ถ้ามีลูกค้า (กำลังเข้าพัก/จองแล้ว) -> เปิด Booking Detail Modal, ถ้าว่าง -> เปิดฟอร์มรับจอง
       const cardClick = bk
         ? `openBookingDetailModal('${bk.id}')`
         : (st === 'AVAILABLE' ? `openBookingModal('${r.id}')` : '');
@@ -895,13 +1018,11 @@
       if (!b) return;
       b.status = 'CHECKED_IN';
       saveState();
-      renderRoomsTab();
-      if (currentTab === 'calendar') renderCalendarTab();
-      if (currentTab === 'bookings') renderBookingsTab();
+      rerenderActiveTab();
       showToast(`เช็กอินน้อง ${b.catNames} เรียบร้อยแล้ว`);
     }
 
-    // ==================== MODAL: BOOKING DETAIL (รายละเอียดลูกค้า & การเข้าพัก) ====================
+    // ==================== BOOKING DETAIL MODAL ====================
     function openBookingDetailModal(bookingId) {
       const b = getBookingById(bookingId);
       if (!b) return showToast('ไม่พบข้อมูลรายการจอง');
@@ -928,7 +1049,6 @@
         </div>
 
         <div class="p-5 overflow-y-auto space-y-3.5 text-sm">
-          <!-- Cat & Owner Info -->
           <div class="p-4 rounded-2xl bg-bgcream border border-borderwarm space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs text-stone-500">น้องแมว</span>
@@ -944,7 +1064,6 @@
             </div>
           </div>
 
-          <!-- Dates & Times -->
           <div class="p-4 rounded-2xl bg-surface border border-borderwarm space-y-2 text-xs sm:text-sm">
             ${isDC ? `
               <div class="flex justify-between"><span class="text-stone-500">วันที่ฝาก</span><span class="font-semibold">${formatThaiDate(b.checkIn)}</span></div>
@@ -956,13 +1075,11 @@
             `}
           </div>
 
-          <!-- Special Notes -->
           <div class="p-3.5 rounded-2xl bg-mustard-50 border border-mustard-100 text-xs space-y-1">
             <p class="font-semibold text-mustard-700">📝 หมายเหตุ / อาหาร / ยาที่ต้องดูแล</p>
             <p class="text-stone-700 leading-relaxed">${escapeHtml(b.notes || 'ไม่มีหมายเหตุเพิ่มเติม')}</p>
           </div>
 
-          <!-- Pricing Estimate -->
           <div class="p-4 rounded-2xl bg-sage-50 border border-sage-100 space-y-1.5 text-xs sm:text-sm">
             <div class="flex justify-between"><span>${est.baseRateLabel || 'ค่าห้องพัก'}</span><span>${(est.baseTotal ?? est.roomTotal ?? 0).toLocaleString()} ฿</span></div>
             ${est.extraCatTotal > 0 ? `<div class="flex justify-between text-mustard-700"><span>ค่าเพิ่มแมวตัวถัดไป</span><span>+${est.extraCatTotal.toLocaleString()} ฿</span></div>` : ''}
@@ -981,22 +1098,47 @@
 
         <div class="p-4 border-t border-borderwarm bg-bgcream/60 flex flex-wrap gap-2">
           ${b.status !== 'COMPLETED' ? `
-            <button type="button" onclick="openBookingModal('', '', '${b.id}')" class="flex-1 min-w-[100px] py-2.5 px-3 rounded-xl bg-surface border border-borderwarm hover:bg-bgcream text-stone-700 text-xs font-display font-semibold">แก้ไขข้อมูล</button>
+            <button type="button" onclick="openBookingModal('', '', '${b.id}')" class="flex-1 min-w-[90px] py-2.5 px-3 rounded-xl bg-surface border border-borderwarm hover:bg-bgcream text-stone-700 text-xs font-display font-semibold">แก้ไข</button>
           ` : ''}
           ${b.status === 'RESERVED' ? `
             <button type="button" onclick="checkInReservation('${b.id}'); closeModal();" class="flex-1 min-w-[100px] py-2.5 px-3 rounded-xl bg-slateb-500 hover:bg-slateb-600 text-white text-xs font-display font-semibold">เช็กอินเข้าพัก</button>
           ` : ''}
           ${b.status === 'CHECKED_IN' ? `
-            <button type="button" onclick="openCheckoutModal('${b.id}')" class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl bg-terra-500 hover:bg-terra-600 text-white text-xs font-display font-semibold">เช็กเอาท์ & คิดเงิน</button>
+            <button type="button" onclick="openCheckoutModal('${b.id}')" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-xl bg-terra-500 hover:bg-terra-600 text-white text-xs font-display font-semibold">เช็กเอาท์ & คิดเงิน</button>
           ` : ''}
-          ${b.status === 'COMPLETED' && b.checkoutData ? `
-            <button type="button" onclick="copyPastReceipt('${b.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-display font-semibold">คัดลอกใบเสร็จส่ง LINE</button>
-          ` : ''}
+          <button type="button" onclick="copyBookingSummary('${b.id}')" class="py-2.5 px-3 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-display font-semibold">คัดลอก LINE</button>
           ${b.status !== 'COMPLETED' ? `
-            <button type="button" onclick="confirmCancelBooking('${b.id}')" class="py-2.5 px-3 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold">ยกเลิกการจอง</button>
+            <button type="button" onclick="confirmCancelBooking('${b.id}')" class="py-2.5 px-3 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold">ยกเลิก</button>
           ` : ''}
         </div>
       `);
+    }
+
+    function copyBookingSummary(bookingId) {
+      const b = getBookingById(bookingId);
+      if (!b) return;
+      const r = getRoomById(b.roomId);
+      const data = b.status === 'COMPLETED' && b.checkoutData
+        ? b.checkoutData
+        : (() => {
+            const est = estimateBookingPricing(b);
+            return {
+              serviceType: b.serviceType,
+              nights: est.nights,
+              hours: b.dayCareHours || 2,
+              baseRateLabel: est.baseRateLabel,
+              roomTotal: est.baseTotal,
+              extraCatCount: Math.max(0, b.catCount - 1),
+              extraCatTotal: est.extraCatTotal,
+              lateFee: est.lateFee,
+              lateLabel: est.lateLabel,
+              addonFee: 0,
+              discountAmount: 0,
+              grandTotal: est.grandTotal,
+              balancePaid: Math.max(0, est.grandTotal - (b.deposit || 0))
+            };
+          })();
+      copyToClipboard(buildReceiptText(b, data, r ? r.name : '-'));
     }
 
     function confirmCancelBooking(bookingId) {
@@ -1019,13 +1161,11 @@
       state.bookings = state.bookings.filter(b => b.id !== bookingId);
       saveState();
       closeModal();
-      renderRoomsTab();
-      if (currentTab === 'calendar') renderCalendarTab();
-      if (currentTab === 'bookings') renderBookingsTab();
+      rerenderActiveTab();
       showToast('ยกเลิกการจองเรียบร้อยแล้ว');
     }
 
-    // ==================== RENDER: CALENDAR TAB ====================
+    // ==================== TAB 2: CALENDAR ====================
     function setCalView(v) {
       calView = v;
       renderCalendarTab();
@@ -1054,10 +1194,8 @@
       document.getElementById('calMonthTitle').textContent = `${THAI_MONTHS[calMonth]} ${calYear + 543}`;
       document.getElementById('calMonthSub').textContent = `${ENG_MONTHS[calMonth]} ${calYear}`;
 
-      const btnDesk = document.getElementById('btnViewDesk');
-      const btnMat = document.getElementById('btnViewMatrix');
-      btnDesk.className = `px-3 py-1.5 rounded-lg text-xs font-display font-semibold transition ${calView === 'desk' ? 'bg-terra-500 text-white' : 'text-stone-600 hover:bg-bgcream'}`;
-      btnMat.className = `px-3 py-1.5 rounded-lg text-xs font-display font-semibold transition ${calView === 'matrix' ? 'bg-terra-500 text-white' : 'text-stone-600 hover:bg-bgcream'}`;
+      document.getElementById('btnViewDesk').className = `px-3 py-1.5 rounded-lg text-xs font-display font-semibold transition ${calView === 'desk' ? 'bg-terra-500 text-white' : 'text-stone-600 hover:bg-bgcream'}`;
+      document.getElementById('btnViewMatrix').className = `px-3 py-1.5 rounded-lg text-xs font-display font-semibold transition ${calView === 'matrix' ? 'bg-terra-500 text-white' : 'text-stone-600 hover:bg-bgcream'}`;
 
       const deskEl = document.getElementById('deskCalendarContainer');
       const matEl = document.getElementById('matrixCalendarContainer');
@@ -1217,7 +1355,7 @@
       `);
     }
 
-    // ==================== RENDER: BOOKINGS & REVENUE TAB ====================
+    // ==================== TAB 3: BOOKINGS & REVENUE ====================
     function setBookingFilter(f) {
       bookingFilter = f;
       renderBookingsTab();
@@ -1282,7 +1420,7 @@
                   <p class="text-[10px] text-stone-500">ยอดรวมสุทธิ</p>
                   <p class="font-display font-bold text-base text-terra-600">${b.checkoutData.grandTotal.toLocaleString()} ฿</p>
                 </div>
-                <button type="button" onclick="event.stopPropagation(); copyPastReceipt('${b.id}')" class="px-3 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold">คัดลอกบิล</button>
+                <button type="button" onclick="event.stopPropagation(); copyBookingSummary('${b.id}')" class="px-3 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold">คัดลอกบิล</button>
               ` : ''}
               ${b.status === 'CHECKED_IN' ? `<button type="button" onclick="event.stopPropagation(); openCheckoutModal('${b.id}')" class="px-3 py-2 rounded-xl bg-terra-500 hover:bg-terra-600 text-white text-xs font-semibold">เช็กเอาท์</button>` : ''}
               ${b.status === 'RESERVED' ? `<button type="button" onclick="event.stopPropagation(); checkInReservation('${b.id}')" class="px-3 py-2 rounded-xl bg-slateb-500 hover:bg-slateb-600 text-white text-xs font-semibold">เช็กอิน</button>` : ''}
@@ -1292,20 +1430,13 @@
       }).join('') : `<div class="bg-surface rounded-2xl border border-borderwarm p-10 text-center text-stone-400 text-sm">ยังไม่มีรายการ</div>`;
     }
 
-    function copyPastReceipt(id) {
-      const b = getBookingById(id);
-      if (!b || !b.checkoutData) return;
-      const r = getRoomById(b.roomId);
-      copyToClipboard(buildReceiptText(b, b.checkoutData, r ? r.name : '-'));
-    }
-
-    // ==================== RENDER: SETTINGS TAB ====================
+    // ==================== TAB 4: SETTINGS ====================
     function renderSettingsTab() {
       document.getElementById('setHotelName').value = state.settings.hotelName || '';
       document.getElementById('setLineId').value = state.settings.lineId || '';
       document.getElementById('setPhone').value = state.settings.phone || '';
       document.getElementById('setPaymentInfo').value = state.settings.paymentInfo || '';
-      document.getElementById('setFirebaseConfig').value = state.settings.firebaseConfig || '';
+      document.getElementById('setFirebaseConfig').value = localStorage.getItem(FB_CONFIG_KEY) || '';
     }
 
     function saveShopSettings() {
@@ -1316,13 +1447,6 @@
       saveState();
       syncHeaderLabels();
       showToast('บันทึกข้อมูลร้านเรียบร้อยแล้ว');
-    }
-
-    function saveFirebaseConfig() {
-      state.settings.firebaseConfig = document.getElementById('setFirebaseConfig').value.trim();
-      saveState();
-      document.getElementById('syncStatusBadge').textContent = state.settings.firebaseConfig ? 'พร้อมซิงก์' : 'ในเครื่อง';
-      showToast('บันทึก Firebase Config แล้ว');
     }
 
     function exportDataJSON() {
@@ -1375,21 +1499,19 @@
       document.getElementById('mobileHotelName').textContent = state.settings.hotelName;
       document.getElementById('sidebarLine').textContent = state.settings.lineId;
       document.getElementById('sidebarPhone').textContent = state.settings.phone;
-      document.getElementById('syncStatusBadge').textContent = state.settings.firebaseConfig ? 'พร้อมซิงก์' : 'ในเครื่อง';
     }
 
     // ==================== MODAL HELPERS ====================
     function showModal(html) {
-      const ov = document.getElementById('modalOverlay');
       document.getElementById('modalContent').innerHTML = html;
-      ov.classList.remove('hidden');
+      document.getElementById('modalOverlay').classList.remove('hidden');
       lucide.createIcons();
     }
     function closeModal() {
       document.getElementById('modalOverlay').classList.add('hidden');
     }
 
-    // ==================== MODAL: NEW / EDIT BOOKING ====================
+    // ==================== BOOKING FORM MODAL ====================
     function openBookingModal(preRoomId = '', preDate = '', editBookingId = '') {
       const editing = editBookingId ? getBookingById(editBookingId) : null;
       const roomId = editing ? editing.roomId : (preRoomId || 'c1');
@@ -1447,7 +1569,6 @@
             </div>
           </div>
 
-          <!-- Overnight fields -->
           <div id="bmOvernightWrap" class="space-y-3 bg-bgcream p-3.5 rounded-xl border border-borderwarm">
             <div class="grid grid-cols-2 gap-3">
               <div>
@@ -1471,7 +1592,6 @@
             </div>
           </div>
 
-          <!-- Day Care fields -->
           <div id="bmDayCareWrap" class="hidden space-y-3 bg-warmbrown-50 p-3.5 rounded-xl border border-warmbrown-100">
             <div class="grid grid-cols-2 gap-3">
               <div>
@@ -1601,12 +1721,10 @@
 
       saveState();
       closeModal();
-      renderRoomsTab();
-      if (currentTab === 'calendar') renderCalendarTab();
-      if (currentTab === 'bookings') renderBookingsTab();
+      rerenderActiveTab();
     }
 
-    // ==================== MODAL: CHECKOUT & BILLING ====================
+    // ==================== CHECKOUT & BILLING MODAL ====================
     function openCheckoutModal(bookingId) {
       const b = getBookingById(bookingId);
       if (!b) return;
@@ -1829,17 +1947,25 @@
       c.r.manualCleaning = true;
       saveState();
       closeModal();
-      renderRoomsTab();
-      if (currentTab === 'calendar') renderCalendarTab();
-      if (currentTab === 'bookings') renderBookingsTab();
+      rerenderActiveTab();
       showToast(`เช็กเอาท์เรียบร้อย! ${c.r.name} ปรับเป็นรอทำความสะอาด`);
     }
 
     // ==================== BOOTSTRAP ====================
     window.addEventListener('DOMContentLoaded', () => {
-      loadState();
+      loadLocalState();
       syncHeaderLabels();
       switchTab('rooms');
+
+      const savedFb = localStorage.getItem(FB_CONFIG_KEY);
+      if (savedFb) initFirebaseFromConfig(savedFb);
+
+      window.addEventListener('online', () => {
+        if (db) setSyncBadge('Synced / Online', 'bg-sage-500');
+      });
+      window.addEventListener('offline', () => {
+        setSyncBadge('Offline / Local', 'bg-stone-400');
+      });
     });
   </script>
 </body>
